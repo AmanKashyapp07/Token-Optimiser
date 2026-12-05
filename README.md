@@ -13,9 +13,19 @@
 
 Token Optimiser sits between client applications and upstream LLM providers (OpenAI, Groq, Ollama) to drive down cost per successful task. Combines a 9-gate semantic cache with adversarial trap validation, 16-feature model complexity routing, Hinglish prompt compaction, and adaptive token budgeting. CPU-first: zero mandatory GPU dependencies and < 6ms median gateway overhead.
 
-[Architecture](#how-it-works) • [Economics](#results-at-a-glance--economics) • [Semantic Cache](#the-semantic-cache) • [Model Routing](#model-routing--ablation) • [Compaction & Budgeting](#prompt-compaction--adaptive-budgeting) • [Reliability](#reliability-concurrency--performance) • [Competitive Matrix](#competitive-positioning) • [Quickstart](#quickstart)
+[At-a-Glance](#at-a-glance-latency--economics) • [Architecture](#how-it-works) • [Quickstart](#quickstart) • [Economics](#results-at-a-glance--economics) • [Semantic Cache](#the-semantic-cache) • [Model Routing](#model-routing--ablation) • [Compaction & Budgeting](#prompt-compaction--adaptive-budgeting) • [Reliability](#reliability-concurrency--performance) • [Competitive Matrix](#competitive-positioning)
 
 </div>
+
+### At-a-Glance Latency & Economics
+
+| Metric | Measured Result | Notes |
+| :--- | :--- | :--- |
+| **Layer 1 / Layer 2 Cache Latency** | **`< 0.15 ms`** / **`1.85 ms`** median (`< 2.5 ms` p95) | O(1) exact hash / 9-gate semantic hit |
+| **Adversarial Cache Safety** | **`0`** false hits across **`350`** trap pairs | $\text{FPR} \le$ 0.86% at 95% CI (Rule of Three) |
+| **Gateway Overhead & Throughput** | **`5.44 ms`** median (`147.8 req/s` cold; `> 1,200 req/s` coalesced) | Coalesced spike handling via Singleflight |
+| **Net Cost per Correct Task** | **`43.5%`** net reduction vs unconstrained GPT-4o | `$8.37` vs `$14.80` per 10k correct tasks (`0%` truncation) |
+| **Hinglish Input Compaction** | **`24.7%`** input token reduction | Preserves upstream provider KV prefix caching |
 
 ---
 
@@ -28,12 +38,38 @@ Token Optimiser sits between client applications and upstream LLM providers (Ope
 </div>
 
 1. **Intake & Multi-Tenant Scoping**: Validates OpenAI payload; derives scoped key (`tenant_id::model::system_hash::format::query`). Multi-turn chat hashes conversation history (`sha256(turns[:-1]) :: last_turn`).
-2. **Two-Layer Cache**: O(1) hash check (< 0.15ms). On miss, scans top $K=5$ vector candidates (< 1.85ms) through 9 deterministic context compatibility gates.
+2. **Two-Layer Cache**: O(1) hash check (`< 0.15 ms`). On miss, scans top $K=5$ vector candidates (`1.85 ms` median, `< 2.5 ms` p95) through 9 deterministic context compatibility gates.
 3. **Prompt Compaction**: Prunes conversational discourse particles while locking protected entities, numbers, and negations.
 4. **Complexity Routing**: 16-feature classifier routes routine queries to economy tiers (`gpt-4o-mini`) and reasoning queries to frontier models (`gpt-4o`).
 5. **Adaptive Budgeting**: Ridge regressor predicts completion length $\hat{y}$ and enforces an analytical upper bound ($\hat{y} + 1.645\hat{\sigma}$), eliminating runaways without clipping.
 6. **Resilient Execution**: Coalesces concurrent identical queries via Singleflight. Circuit breaker FSM fails over to secondary providers on upstream outages.
 7. **Telemetry & Audit**: Returns OpenAI-compatible payloads with exact latency breakdowns, token accounting, and cost delta metrics.
+
+---
+
+## Quickstart
+
+```bash
+# Option A: Docker Compose (Gateway on :8000, Studio on :8080)
+git clone https://github.com/AmanKashyapp07/Token-Optimiser.git && cd Token-Optimiser && docker compose up --build
+
+# Option B: Local Setup
+pip install -e backend && uvicorn gateway.app:app --port 8000
+npm install && npm run dev
+```
+
+### Drop-in OpenAI SDK Integration
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="your-tenant-api-key")
+response = client.chat.completions.create(
+    model="auto",  # Gateway intelligently routes between tiers
+    messages=[{"role": "user", "content": "How do I renew my library book online?"}],
+    extra_body={"format_constraint": "3 bullets", "use_cache": True},
+)
+print(response.choices[0].message.content)
+```
 
 ---
 
@@ -48,8 +84,8 @@ Direct dollar savings are priced against task correctness: $\text{Effective Cost
 | **Unconstrained (Always GPT-4o)** | $0.3462 | $13.85 | 93.6% | **$14.80** | *Baseline* | Full financial burn |
 | **Naive Static Cap (Fixed 40 Tokens)** | $0.1410 | $5.64 | 72.0% | **$7.83** | +47.1% | 28% answers truncated |
 | **Token Optimiser (Budget + Route)** | **$0.1807** | **$7.23** | **86.4%** | **$8.37** | **+43.5%** | **Balanced; 0% truncation** |
-| **Exact Cache Hit (Layer 1)** | $0.0002 | $0.01 | 100.0%* | **$0.01** | **+99.9%** | O(1) memory lookup (< 0.15ms) |
-| **Semantic Cache Hit (Layer 2)** | $0.0005 | $0.02 | 100.0%* | **$0.02** | **+99.8%** | 9-gate verified (< 2.5ms) |
+| **Exact Cache Hit (Layer 1)** | $0.0002 | $0.01 | 100.0%* | **$0.01** | **+99.9%** | O(1) memory lookup (`< 0.15 ms`) |
+| **Semantic Cache Hit (Layer 2)** | $0.0005 | $0.02 | 100.0%* | **$0.02** | **+99.8%** | 9-gate verified (`1.85 ms` median, `< 2.5 ms` p95) |
 
 *\*Note:* Cache hits assume clean upstream validation. Open-source weights (Groq LLaMA-3.3-70B vs 3.1-8B) achieve **+36.9% effective savings** ($3.28 \to \$1.94 / 10k$).
 
@@ -107,7 +143,7 @@ Query ──► [ Layer 1: Compound Hash ] ──(Hit: <0.15ms)──► Return 
             3. Target Model Identifier       8. Numerical Congruence (10% of 200 vs 500)
             4. Polarity/Negation (nahi, not) 9. Proper Nouns (France vs Germany)
             5. Programming Language (Py/Go)
-               ├── (Passes All Gates) ────────► Serve Semantic Hit (<1.85ms)
+               ├── (Passes All Gates) ────────► Serve Semantic Hit (1.85ms median, <2.5ms p95)
                └── (Fails Any Gate) ──────────► Evaluate Candidate K+1 (Up to K=5)
 ```
 
@@ -168,7 +204,7 @@ Predicts length $\hat{y}$ from prompt features and allocates $\min(300, \max(35,
 | Gateway Latency Metric | Measured | Target | Gateway Latency Metric | Measured | Target |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | **Layer 1 Exact Cache Hit** | **< 0.15 ms** | < 1.0 ms | **Full Pipeline Overhead (p50)** | **5.44 ms** | < 10.0 ms |
-| **Layer 2 Semantic Cache Hit** | **1.85 ms** | < 5.0 ms | **Full Pipeline Overhead (p95)** | **6.72 ms** | < 15.0 ms |
+| **Layer 2 Semantic Cache Hit (p50 / p95)** | **1.85 ms** / **< 2.5 ms** | < 5.0 ms | **Full Pipeline Overhead (p95)** | **6.72 ms** | < 15.0 ms |
 | **Cold Cache Throughput** | **147.8 req/s** | > 100 req/s | **Warm Coalesced Throughput** | **> 1,200 req/s** | > 500 req/s |
 
 ---
@@ -186,32 +222,6 @@ Predicts length $\hat{y}$ from prompt features and allocates $\min(300, \max(35,
 | **Multi-Tenant Key Scoping** | **Compound Keys (API-Key)** | Team-level | Workspace-level | None | Account-level prefix |
 
 *Non-Goals*: Not a foundation model fine-tuning harness; not suited for open-ended creative writing (where fixed budgets clip output); caching is disabled for stochastic sampling ($T > 0$).
-
----
-
-## Quickstart
-
-```bash
-# Option A: Docker Compose (Gateway on :8000, Studio on :8080)
-git clone https://github.com/AmanKashyapp07/Token-Optimiser.git && cd Token-Optimiser && docker compose up --build
-
-# Option B: Local Setup
-pip install -e backend && uvicorn gateway.app:app --port 8000
-npm install && npm run dev
-```
-
-### Drop-in OpenAI SDK Integration
-```python
-from openai import OpenAI
-
-client = OpenAI(base_url="http://localhost:8000/v1", api_key="your-tenant-api-key")
-response = client.chat.completions.create(
-    model="auto",  # Gateway intelligently routes between tiers
-    messages=[{"role": "user", "content": "How do I renew my library book online?"}],
-    extra_body={"format_constraint": "3 bullets", "use_cache": True},
-)
-print(response.choices[0].message.content)
-```
 
 ---
 
