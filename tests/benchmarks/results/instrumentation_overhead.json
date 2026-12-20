@@ -1,0 +1,37 @@
+{
+  "workload": {
+    "requests_per_trial": 150,
+    "concurrency": 10,
+    "warmup": 20,
+    "trials": 3
+  },
+  "variants": {
+    "bare": {
+      "count": 450,
+      "mean_ms": 4.913,
+      "p50_ms": 4.878,
+      "p95_ms": 5.259,
+      "p99_ms": 5.695,
+      "max_ms": 6.401,
+      "rps": 203.1
+    },
+    "in_memory_trace": {
+      "count": 450,
+      "mean_ms": 5.129,
+      "p50_ms": 5.049,
+      "p95_ms": 5.622,
+      "p99_ms": 6.532,
+      "max_ms": 9.864,
+      "rps": 194.5
+    },
+    "trace_plus_sqlite": {
+      "count": 450,
+      "mean_ms": 5.428,
+      "p50_ms": 5.346,
+      "p95_ms": 5.823,
+      "p99_ms": 6.877,
+      "max_ms": 16.864,
+      "rps": 183.8
+    }
+  }
+}

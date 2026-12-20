@@ -82,42 +82,6 @@ _TRACE_STORE = TraceStore(capacity=200)
 _RECENT_TRACES = _TRACE_STORE.raw_dict
 
 
-class TraceStore:
-    """Thread-safe bounded in-memory LRU store for execution waterfall traces."""
-
-    def __init__(self, capacity: int = 200) -> None:
-        self._capacity = capacity
-        self._traces: OrderedDict[str, dict[str, Any]] = OrderedDict()
-        self._lock = threading.Lock()
-
-    def record(self, trace_id: str, request_id: str, trace_data: dict[str, Any]) -> None:
-        """Stores trace indexing by both trace_id and request_id with FIFO/LRU eviction."""
-        with self._lock:
-            while len(self._traces) >= self._capacity:
-                self._traces.popitem(last=False)
-            self._traces[trace_id] = trace_data
-            self._traces[request_id] = trace_data
-
-    def get(self, identifier: str) -> dict[str, Any] | None:
-        """Retrieves trace by trace_id or request_id."""
-        with self._lock:
-            return self._traces.get(identifier)
-
-    def clear(self) -> None:
-        """Clears all stored traces."""
-        with self._lock:
-            self._traces.clear()
-
-    @property
-    def raw_dict(self) -> OrderedDict[str, dict[str, Any]]:
-        """Provides direct reference for backward compatibility."""
-        return self._traces
-
-
-_TRACE_STORE = TraceStore(capacity=200)
-_RECENT_TRACES = _TRACE_STORE.raw_dict
-
-
 def _record_trace_in_memory(trace_id: str, request_id: str, trace_data: dict[str, Any]) -> None:
     """Stores trace with FIFO/LRU eviction capped strictly at 200 items."""
     _TRACE_STORE.record(trace_id, request_id, trace_data)
