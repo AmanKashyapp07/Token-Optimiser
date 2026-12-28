@@ -28,9 +28,9 @@ A CPU-first LLM inference gateway built for real English and Hinglish traffic. I
 
 | **-43.5%** | **0 / 350** | **1.85 ms** | **-24.7%** | **> 1,200/s** |
 | :---: | :---: | :---: | :---: | :---: |
-| Lower cost per *correct* task *(`$8.37` vs `$14.80` / 10k)* | False hits on adversarial traps *(95% CI upper `1.09%`)* | Median semantic cache hit *(exact `< 0.15 ms`)* | Hinglish input token cut *(prefix KV cache intact)* | Spike load throughput *(coalesced vs `147.8/s` cold)* |
+| Lower cost per *correct* task *(`$8.37` vs `$14.80` / 10k)* | False hits on adversarial traps *(95% CI upper `1.09%`)* | Median semantic cache hit *(exact `< 0.15 ms`)* | Hinglish input token cut *(prefix KV cache intact)* | Spike load throughput *(coalesced vs `143.0/s` cold)* |
 
-> *Measured locally on CPU (`< 50 MB` RAM, zero GPU) against the repository evaluation suites (saved results dated Nov to Dec 2026). Full workloads and boundaries are listed below.*
+> *Measured locally on Apple M4, CPU-only (`< 50 MB` RAM, zero GPU), **Dec 29, 2026**, against the repository evaluation suites. Full workloads and boundaries are listed below.*
 
 ---
 
@@ -53,7 +53,7 @@ Most LLM cost savers game headline bills in **three predictable ways**:
 ### 01 &nbsp;·&nbsp; 9-Gate Semantic Cache *(Zero False Hits on 350 Traps)*
 Tenant scope and multi-turn conversation history form hard partition keys so answers never bleed across users or earlier turns. Exact hits return in **`< 0.15 ms`**.
 
-On semantic lookup, the top five vector candidates must pass **9 deterministic compatibility gates** (system prompt, output format, model, negation and antonyms including Hinglish fillers, language, temporal bucket, IDs, numbers, and proper nouns) before reuse. Across **430 evaluation pairs** (`350` adversarial traps, `80` positives), false hits stay at **`0`** (Wilson 95% CI upper bound **`1.09%`**, `100%` precision, **`50%` recall** by design: safety beats aggressive reuse).
+On semantic lookup, the top five vector candidates must pass **9 deterministic compatibility gates** (system prompt, output format, model, negation and antonyms including Hinglish fillers, language, temporal bucket, IDs, numbers, and proper nouns) before reuse. Across **430 evaluation pairs** (`350` adversarial traps, `80` positives) at production threshold `0.55`, false hits stay at **`0`** (Wilson 95% CI upper bound **`1.09%`**, `100%` precision, **`25.0%` recall**; `50.0%` recall at `0.40` with `0` false hits).
 
 ---
 
@@ -72,9 +72,9 @@ Compaction strips filler **only from dynamic user turns**, leaving static system
 ---
 
 ### 04 &nbsp;·&nbsp; Request Coalescing & CPU-First Resilience
-Stateless FastAPI workers coordinate Redis-backed singleflight leases and circuit breakers so identical traffic spikes collapse into one upstream call: **`> 1,200 req/s`** coalesced versus **`147.8 req/s`** cold, with **`5.44 ms` p50** gateway overhead.
+Stateless FastAPI workers coordinate Redis-backed singleflight leases and circuit breakers so identical traffic spikes collapse into one upstream call: **`> 1,200 req/s`** coalesced versus **`143.0 req/s`** cold (`30` requests at concurrency `5`), with **`5.25 ms` p50** (`17.45 ms` p95) gateway overhead.
 
-An included A/B tracing benchmark confirms that adding in-memory tracing plus SQLite persistence stays lightweight: **`4.88 ms` bare → `5.05 ms` traced → `5.35 ms` traced + SQLite** median (`450` requests at concurrency `10`).
+An included A/B tracing benchmark confirms that adding in-memory tracing plus sync SQLite persistence stays lightweight: **`4.48 ms` bare → `4.48 ms` traced → `4.77 ms` traced + SQLite** median (`+0.29 ms` / `+6%`, `450` requests at concurrency `10`, `208.9 req/s`).
 
 ---
 
@@ -84,7 +84,7 @@ Clear scope beats inflated claims. Here is exactly what Token Optimiser v1 does 
 
 | Area | Current v1 Reality | Path to Multi-Tenant Production |
 | :--- | :--- | :--- |
-| **Rule-based cache gates** | Static antonym maps and capitalization-based entity checks trade recall (`50%`) for zero-GPU speed | Optional lightweight cross-encoder on borderline misses |
+| **Rule-based cache gates** | Static antonym maps and capitalization-based entity checks trade recall (`25.0%` at `0.55`, `50.0%` at `0.40`) for zero-GPU speed | Optional lightweight cross-encoder on borderline misses |
 | **Multi-turn hashing** | Exact prefix hashing prevents history leaks, so rephrased earlier turns never hit cache | Canonical turn summarization with versioned history keys |
 | **Sampling & creative tasks** | Fixed budgets clip open-ended prose; caching stays disabled when temperature is above zero | Opt-out policies by task class and streaming-aware budgets |
 | **Auth & rate limiting** | Plain key comparison with a dev key-prefix fallback; in-memory limiter with test-header override; unauthenticated local Redis | Hashed key store, constant-time checks, Redis-backed limiter & ACL auth |
