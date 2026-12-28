@@ -1,130 +1,159 @@
 <div align="center">
 
+<sub><b>ENGINEERING SHOWCASE &nbsp;·&nbsp; ISSUE 02 &nbsp;·&nbsp; v1.0.0 &nbsp;·&nbsp; DEC 2026</b></sub>
+
 # Token Optimiser
 
-### Cost-aware, CPU-first LLM inference gateway that cuts spend per *correct* task by 43.5%.
+### *Spend less per right answer, without touching your OpenAI SDK.*
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8+-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
-[![Tests](https://img.shields.io/badge/Tests-284_Passing-10b981?logo=pytest&logoColor=white)](tests/run_all_tests.py)
+A CPU-first LLM inference gateway built for real English and Hinglish traffic. It combines a 9-gate semantic cache, complexity-based routing, adaptive output budgets, and prefix-safe compaction behind a drop-in proxy.
 
-[Repository](https://github.com/AmanKashyapp07/Token-Optimiser) · [350-Pair Trap Dataset](backend/data/eval/cache_semantic_traps_400.jsonl) · [Eval Script](tests/benchmarks/evaluate_cache_fpr.py)
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.11+-111827?style=flat-square&logo=python&logoColor=3776AB)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-111827?style=flat-square&logo=fastapi&logoColor=009688)](https://fastapi.tiangolo.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-111827?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-111827?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Redis](https://img.shields.io/badge/Redis-7-111827?style=flat-square&logo=redis&logoColor=DC382D)](https://redis.io/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-111827?style=flat-square&logo=docker&logoColor=2496ED)](docker-compose.yml)
+[![License](https://img.shields.io/badge/License-MIT-111827?style=flat-square)](LICENSE)
+
+[**Release `v1.0.0`**](https://github.com/AmanKashyapp07/Token-Optimiser/releases/tag/v1.0.0) &nbsp;·&nbsp; [**Security Policy**](SECURITY.md) &nbsp;·&nbsp; [**Contributing**](CONTRIBUTING.md) &nbsp;·&nbsp; [**Run Locally ↓**](#run-it-in-60-seconds)
 
 </div>
 
 ---
 
-## Why Token Optimiser
+## By the Numbers
 
-Most LLM "cost savers" cheat on aggregate metrics: **naive semantic caches** serve confident wrong hits when negation or tenant scope flips, and **fixed token caps** look 47% cheaper on raw spend while silently truncating **28% of answers**. Token Optimiser sits behind the standard OpenAI SDK and optimizes **effective cost per correct task** on CPU (`< 50 MB` RAM, zero GPU needed).
+| **-43.5%** | **0 / 350** | **1.85 ms** | **-24.7%** | **> 1,200/s** |
+| :---: | :---: | :---: | :---: | :---: |
+| Lower cost per *correct* task *(`$8.37` vs `$14.80` / 10k)* | False hits on adversarial traps *(95% CI upper `1.09%`)* | Median semantic cache hit *(exact `< 0.15 ms`)* | Hinglish input token cut *(prefix KV cache intact)* | Spike load throughput *(coalesced vs `147.8/s` cold)* |
 
-| Headline Result | Measured | Baseline |
+> *Measured locally on CPU (`< 50 MB` RAM, zero GPU) against the repository evaluation suites (saved results dated Nov to Dec 2026). Full workloads and boundaries are listed below.*
+
+---
+
+## The Problem
+
+> *"A cheap wrong answer costs more than the token you saved."*
+
+Most LLM cost savers game headline bills in **three predictable ways**:
+
+1. **Naive semantic caches serve confident lies:** cosine similarity alone happily reuses an answer after negation, numbers, entities, or tenant scope flip.
+2. **Fixed token caps silently wreck quality:** a flat 40-token cap looks 47% cheaper on raw spend while truncating **28% of answers**.
+3. **Global prompt rewriting breaks provider caches:** stripping static system prompts ruins the 50% to 90% upstream KV-cache discount, and Indic/Hinglish prompts pay a steep extra tokenizer tax.
+
+**Token Optimiser sits behind the standard OpenAI base URL and optimizes effective cost per correct task, keeping deterministic safety gates in front of every dollar saved.**
+
+---
+
+## Four Engineering Bets
+
+### 01 &nbsp;·&nbsp; 9-Gate Semantic Cache *(Zero False Hits on 350 Traps)*
+Tenant scope and multi-turn conversation history form hard partition keys so answers never bleed across users or earlier turns. Exact hits return in **`< 0.15 ms`**.
+
+On semantic lookup, the top five vector candidates must pass **9 deterministic compatibility gates** (system prompt, output format, model, negation and antonyms including Hinglish fillers, language, temporal bucket, IDs, numbers, and proper nouns) before reuse. Across **430 evaluation pairs** (`350` adversarial traps, `80` positives), false hits stay at **`0`** (Wilson 95% CI upper bound **`1.09%`**, `100%` precision, **`50%` recall** by design: safety beats aggressive reuse).
+
+---
+
+### 02 &nbsp;·&nbsp; Complexity Routing & Adaptive Output Budgets
+Prompt length is a poor proxy for difficulty. A 16-feature classifier sends routine queries to economy models while keeping under-routing capped at **`6.0%`** under the default balanced policy.
+
+On top of routing, a Ridge regressor predicts an output cap plus an upper confidence margin clamped between `35` and `300` tokens. That adds **`7.0%` direct savings** over routing alone while holding truncation at **`0.0%`** (versus `28.0%` for a static 40-token cap and `30.4%` for a 1.5× input-length rule).
+
+---
+
+### 03 &nbsp;·&nbsp; Hinglish Compaction Without Breaking Prefix Caching
+Conversational filler inflates Hinglish prompts by **`24.7%`**, and Devanagari carries up to a **`66%` to `397%` tokenizer tax** across modern GPT tokenizers compared with equivalent English.
+
+Compaction strips filler **only from dynamic user turns**, leaving static system prompts and few-shot templates byte-identical. Upstream provider KV-cache hits stay intact while dynamic token counts drop.
+
+---
+
+### 04 &nbsp;·&nbsp; Request Coalescing & CPU-First Resilience
+Stateless FastAPI workers coordinate Redis-backed singleflight leases and circuit breakers so identical traffic spikes collapse into one upstream call: **`> 1,200 req/s`** coalesced versus **`147.8 req/s`** cold, with **`5.44 ms` p50** gateway overhead.
+
+An included A/B tracing benchmark confirms that adding in-memory tracing plus SQLite persistence stays lightweight: **`4.88 ms` bare → `5.05 ms` traced → `5.35 ms` traced + SQLite** median (`450` requests at concurrency `10`).
+
+---
+
+## Transparency: Where v1 Stops
+
+Clear scope beats inflated claims. Here is exactly what Token Optimiser v1 does and where v2 hardening begins.
+
+| Area | Current v1 Reality | Path to Multi-Tenant Production |
 | :--- | :--- | :--- |
-| **Net Cost per Correct Task** | **$8.37 / 10k** (**-43.5%**, 0% truncation) | $14.80 / 10k (GPT-4o) |
-| **Adversarial Cache Safety** | **0 false hits / 350 traps** ($\text{FPR} \le 0.86\%$) | Raw vector cache |
-| **L1 / L2 Cache Latency** | **`< 0.15 ms`** / **`1.85 ms`** median | Full LLM round-trip |
-| **Hinglish Input Compaction** | **-24.7% input tokens** (KV cache intact) | Raw user prompt |
-| **Gateway Overhead & Spike Load** | **5.44 ms** p50 (**`> 1,200 req/s`** coalesced) | 147.8 req/s cold |
+| **Rule-based cache gates** | Static antonym maps and capitalization-based entity checks trade recall (`50%`) for zero-GPU speed | Optional lightweight cross-encoder on borderline misses |
+| **Multi-turn hashing** | Exact prefix hashing prevents history leaks, so rephrased earlier turns never hit cache | Canonical turn summarization with versioned history keys |
+| **Sampling & creative tasks** | Fixed budgets clip open-ended prose; caching stays disabled when temperature is above zero | Opt-out policies by task class and streaming-aware budgets |
+| **Auth & rate limiting** | Plain key comparison with a dev key-prefix fallback; in-memory limiter with test-header override; unauthenticated local Redis | Hashed key store, constant-time checks, Redis-backed limiter & ACL auth |
 
----
-
-## Architecture
-
-![01 — CPU-First Inference Gateway Overview](./assets/TokenOptimiser-01-Inference-Gateway-Overview.png)
-
-Drop-in OpenAI-compatible proxy (`base_url="http://localhost:8000/v1"`): stateless FastAPI pods handle intake, caching, compaction, routing, and budgeting while Redis coordinates Singleflight leases, HNSW vectors, and circuit breaker state.
-
----
-
-## Core Engineering Bets
-
-### 1. 9-Gate Semantic Cache (Zero False Hits on 350 Traps)
-Tenant scope and multi-turn history are hard partition/hash keys (`scope_id::model::system_hash::format::query`). In Layer 2, top-$K=5$ vector candidates must pass **9 deterministic compatibility gates** (system prompt, format, model, negation/antonyms including Hinglish `nahi`/`na`/`mat`, language, temporal bucket, IDs, numbers, proper nouns) before reuse. ([Dataset](backend/data/eval/cache_semantic_traps_400.jsonl) · [Script](tests/benchmarks/evaluate_cache_fpr.py) · [Results](backend/data/eval/cache_fpr_benchmark_400.json))
-
-![02 — 9-Gate Semantic Cache & Trap Defense](./assets/TokenOptimiser-02-Semantic-Cache-Trap-Defense.png)
-
-### 2. Complexity Routing + Adaptive Ridge Budgeting
-Prompt length is a bad difficulty signal. A 16-feature classifier routes easy queries to economy tiers (`balanced` default caps under-routing at **6.0%**), and a Ridge regressor enforces $\min(300, \max(35, \hat{y} + 1.645\hat{\sigma}))$—adding **7.0% direct savings** over routing alone with **0.0% truncation** (vs. 28% for a naive 40-token cap).
-
-![03 — 16-Feature Complexity Routing & Ridge Budgeting](./assets/TokenOptimiser-03-Complexity-Routing-Ridge-Budgeting.png)
-
-### 3. Hinglish Compaction Without Breaking Prefix Caching
-Conversational filler (`bhai`, `suno`, `yaar`, `please urgently`) inflates prompts **24.7%**. Compaction mutates *only* dynamic user turns while leaving static system prompts and few-shot templates untouched—preserving 50%–90% upstream provider KV-cache discounts.
-
-![04 — Hinglish Compaction & KV-Cache Invariant](./assets/TokenOptimiser-04-Hinglish-Compaction-KV-Cache.png)
-
----
-
-## Honest Trade-Offs (v1 → v2)
-
-- **Deterministic negation & NER rules trade recall for CPU speed:** Static antonym maps and capitalization-based entity checks avoid GPU/model latency, but filler phrasing or inconsistent casing can trigger false misses.
-- **Exact multi-turn prefix hashing:** Hashing `sha256(turns[:-1]) :: last_turn` eliminates history leaks at the cost of zero semantic reuse when earlier turns are slightly rephrased.
-- **Not for creative writing or $T > 0$:** Fixed budgets clip open-ended prose, and caching is intentionally disabled under stochastic sampling.
+*(Read the full breakdown in [SECURITY.md](SECURITY.md).)*
 
 ---
 
 ## Run It in 60 Seconds
 
 ```bash
-docker compose up --build   # Gateway (:8000) + Studio (:8080)
+docker compose up --build   # Gateway (:8000) + Studio (:8080) + Redis (:6379)
 ```
 
-```python
-from openai import OpenAI
-
-client = OpenAI(base_url="http://localhost:8000/v1", api_key="your-tenant-api-key")
-res = client.chat.completions.create(
-    model="auto",
-    messages=[{"role": "user", "content": "How do I renew my library book online?"}],
-    extra_body={"format_constraint": "3 bullets", "use_cache": True},
-)
-```
+Point any OpenAI-compatible client at `http://localhost:8000/v1` with model set to `auto`.
 
 ```bash
-npm run test:all   # 284 passing tests (52 frontend + 232 backend) + Ruff + tsc
+npm run test:all        # Frontend tsc + Vitest + Vite build, backend Ruff + Pytest
+npm run benchmark:all   # Re-runs the full local benchmark suite
 ```
 
-<details>
-<summary><strong>Full Benchmark Tables, Competitive Matrix & Verification</strong></summary>
+---
 
-#### Cost per Correct Task (250-task benchmark: HumanEval, GSM8K, IndicQA, HotpotQA, JSON)
+<details>
+<summary><strong>Full Benchmark Tables, Competitive Matrix & Stack</strong></summary>
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python 3.11+, FastAPI, Uvicorn, scikit-learn, `sklearn-crfsuite`, `tiktoken`, Redis |
+| **Frontend** | React 19, TypeScript 5.8, Tailwind CSS v4, Recharts, Vite |
+| **Runtime** | Docker Compose, SQLite runtime store, Redis 7 (optional semantic & compression extras) |
+| **Verification** | Pytest + Ruff (`backend`), Vitest + `tsc` (`frontend`), 880 JSONL evaluation cases |
+
+#### Cost per Correct Task *(250-task suite: HumanEval, GSM8K, IndicQA, HotpotQA, JSON)*
 
 | Pipeline | Cost / 10k | Truncation | Correctness | Effective / 10k Correct | Net vs GPT-4o |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Unconstrained (GPT-4o)** | $13.85 | 0.0% | 93.6% | **$14.80** | Baseline |
-| **Static 40-token Cap** | $5.64 | 28.0% | 72.0% | **$7.83** | +47.1% (broken outputs) |
-| **1.5× Input Length Rule** | $5.70 | 30.4% | 65.4% | **$8.71** | +41.1% (clipped answers) |
-| **Routing Only (No Cap)** | $7.77 | 0.0% | 86.4% | **$8.99** | +39.3% |
-| **Token Optimiser (Route + ML Cap)** | **$7.23** | **0.0%** | **86.4%** | **$8.37** | **+43.5%** |
-| **L1 / L2 Cache Hit** | $0.01 / $0.02 | 0.0% | 100.0%* | **$0.01 / $0.02** | **+99.9% / +99.8%** |
+| **Unconstrained (GPT-4o)** | `$13.85` | `0.0%` | `93.6%` | **`$14.80`** | Baseline |
+| **Static 40-token Cap** | `$5.64` | `28.0%` | `72.0%` | **`$7.83`** | `+47.1%` *(broken outputs)* |
+| **1.5× Input Length Rule** | `$5.70` | `30.4%` | `65.4%` | **`$8.71`** | `+41.1%` *(clipped answers)* |
+| **Routing Only (No Cap)** | `$7.77` | `0.0%` | `86.4%` | **`$8.99`** | `+39.3%` |
+| **Token Optimiser (Route + ML Cap)** | **`$7.23`** | **`0.0%`** | **`86.4%`** | **`$8.37`** | **`+43.5%`** |
+| **L1 / L2 Cache Hit** | `$0.01 / $0.02` | `0.0%` | `100.0%*` | **`$0.01 / $0.02`** | **`+99.9% / +99.8%`** |
 
-#### Expected Monthly Savings by Hit Rate
+#### Indic & Hinglish Tokenizer Tax *(15-triple parallel benchmark)*
+
+| Tokenizer | English Avg | Hinglish Avg *(tax)* | Devanagari Avg *(tax)* |
+| :--- | :---: | :---: | :---: |
+| **`o200k_base` (GPT-4o)** | `13.07` | `14.60` (`+11.7%`) | `21.73` (`+66.3%`) |
+| **`cl100k_base` (GPT-4 / 3.5)** | `13.20` | `15.53` (`+17.7%`) | `65.53` (`+396.5%`) |
+| **`p50k_base` (GPT-3 / Codex)** | `13.60` | `17.13` (`+26.0%`) | `106.93` (`+686.3%`) |
+
+#### Expected Monthly Savings by Cache Hit Rate
 
 | Hit Rate | Blended / 10k | 1M req/mo | 10M req/mo | Workload |
 | :---: | :---: | :---: | :---: | :--- |
-| **10%** | $12.47 | **$138.22** | **$1,382.20** | Cold / long-tail |
-| **25%** | $10.39 | **$345.85** | **$3,458.50** | Standard SaaS |
-| **40%** | $8.31 | **$553.48** | **$5,534.80** | Internal docs / FAQ |
+| **10%** | `$12.47` | **`$138.22`** | **`$1,382.20`** | Cold / long-tail |
+| **25%** | `$10.39` | **`$345.85`** | **`$3,458.50`** | Standard SaaS |
+| **40%** | `$8.31` | **`$553.48`** | **`$5,534.80`** | Internal docs / FAQ |
 
 #### Competitive Positioning
 
 | Capability | Token Optimiser | LiteLLM | Portkey | GPTCache | Native Provider |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Semantic Cache Safety** | **9-Gate** | Exact (opt-in) | Exact (opt-in) | Raw vector | Exact prefix |
+| **Semantic Cache Safety** | **9-Gate** | Exact *(opt-in)* | Exact *(opt-in)* | Raw vector | Exact prefix |
 | **Entity / Negation Gates** | **Yes** | No | No | No | N/A |
 | **Output Budgeting** | **ML Ridge** | Static cap | Static cap | None | None |
 | **Indic/Hinglish Compaction** | **Yes** | No | No | No | No |
-| **Runtime Footprint** | **< 50 MB + Redis** | Python proxy | Cloud / SaaS | Local vec DB | Provider |
-
-#### Verification Suite
-
-| Suite | Result | Duration |
-| :--- | :---: | :---: |
-| Frontend `tsc` + Vitest + Vite build | PASS | 6.09s |
-| Backend Ruff + Pytest (all 4 features) | PASS | 8.48s |
+| **Runtime Footprint** | **`< 50 MB` + Redis** | Python proxy | Cloud / SaaS | Local vec DB | Provider |
 
 </details>
 
@@ -132,6 +161,6 @@ npm run test:all   # 284 passing tests (52 frontend + 232 backend) + Ruff + tsc
 
 <div align="center">
 
-Built by **Aman Kashyap** · [GitHub](https://github.com/AmanKashyapp07) · [Report an Issue](https://github.com/AmanKashyapp07/Token-Optimiser/issues)
+**Built by Aman Kashyap** &nbsp;·&nbsp; B.Tech IT, IIIT Allahabad &nbsp;·&nbsp; [GitHub](https://github.com/AmanKashyapp07) &nbsp;·&nbsp; [Contributing](CONTRIBUTING.md)
 
 </div>
