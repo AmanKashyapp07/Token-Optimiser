@@ -35,18 +35,31 @@ _PROG_LANGS = {
     "kotlin",
     "scala",
 }
-_PRESENT_TEMPORALS = {"today", "current", "latest", "now", "this morning"}
-_PAST_TEMPORALS = {"yesterday", "previous", "last week", "last year", "past", "historical", "years ago"}
-_FUTURE_TEMPORALS = {"tomorrow", "next week", "next year", "upcoming"}
+_PRESENT_TEMPORALS = ("today", "current", "latest", "now", "this morning", "aaj", "is saal")
+_PAST_TEMPORALS = ("yesterday", "previous", "last week", "last year", "past", "historical", "years ago", "pichle saal", "pichle")
+_FUTURE_TEMPORALS = ("tomorrow", "next week", "next year", "upcoming")
+_HINDI_SHIFT_TEMPORALS = ("kal",)  # ambiguous yesterday/tomorrow; must never match 'aaj'
 _DAYS_OF_WEEK = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
 _QUARTERS = {"q1", "q2", "q3", "q4"}
-_TIME_OF_DAY = {"morning", "afternoon", "evening", "night"}
+_TIME_OF_DAY = {"morning", "afternoon", "evening", "night", "subah", "shaam"}
+
+_PRESENT_TEMPORAL_RE = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in _PRESENT_TEMPORALS) + r")\b")
+_PAST_TEMPORAL_RE = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in _PAST_TEMPORALS) + r")\b")
+_FUTURE_TEMPORAL_RE = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in _FUTURE_TEMPORALS) + r")\b")
+_HINDI_SHIFT_TEMPORAL_RE = re.compile(r"\b(?:" + "|".join(re.escape(t) for t in _HINDI_SHIFT_TEMPORALS) + r")\b")
 
 _NUMBER_OR_ID_RE = re.compile(
-    r"\b(?:assignment|cs|hw|lab|quiz|exam|part|phase|v|version|node|txn|acc|flag|item|port|org|room|flight)\s*[-_]?([0-9]+|[a-z])\b",
+    r"\b(?:assignment|cs|hw|lab|quiz|exam|part|phase|version|node|txn|acc|flag|item|port|org|room|flight)(?:\s*[-_]?([0-9]+)|\s+[-_]?([a-z]))\b|\bv[-_]?([0-9]+)\b",
     re.IGNORECASE,
 )
-_NUMERIC_TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
+_NUMERIC_TOKEN_RE = re.compile(r"\b\d+(?:\.\d+)?(?:st|nd|rd|th)?\b")
+_ALPHANUM_CODE_RE = re.compile(r"\b[a-z]{1,4}\d+[a-z0-9]*\b")
+
+_NEGATION_CONTRACTION_RE = re.compile(
+    r"\b(?:can't|cant|cannot|don't|dont|won't|wont|isn't|isnt|aren't|arent|didn't|didnt|"
+    r"doesn't|doesnt|haven't|havent|hasn't|hasnt|shouldn't|shouldnt|wouldn't|wouldnt|couldn't|couldnt)\b"
+)
+_NON_PREFIX_RE = re.compile(r"\bnon[-\s]+([a-z]+)\b")
 
 _NEGATION_TOKENS = {
     "not",
@@ -56,6 +69,11 @@ _NEGATION_TOKENS = {
     "nahi",
     "na",
     "mat",
+    "bina",
+    "alawa",
+    "outside",
+    "except",
+    "exclude",
     "unsuccessful",
     "invalid",
     "disable",
@@ -82,7 +100,120 @@ _AFFIRMATIVE_ANTONYMS = {
     "offline": "online",
     "with": "without",
     "without": "with",
+    "include": "exclude",
+    "exclude": "include",
+    "paid": "unpaid",
+    "unpaid": "paid",
+    "active": "inactive",
+    "inactive": "active",
+    "complete": "incomplete",
+    "incomplete": "complete",
+    "correct": "incorrect",
+    "incorrect": "correct",
+    "safe": "unsafe",
+    "unsafe": "safe",
+    "able": "unable",
+    "unable": "able",
+    "show": "hide",
+    "hide": "show",
+    "block": "unblock",
+    "unblock": "block",
+    "cancel": "renew",
+    "renew": "cancel",
+    "create": "delete",
+    "delete": "create",
+    "start": "stop",
+    "stop": "start",
+    "approve": "reject",
+    "reject": "approve",
+    "fail": "success",
+    "success": "fail",
+    "before": "after",
+    "after": "before",
+    "above": "below",
+    "below": "above",
+    "less": "more",
+    "more": "less",
+    "minimum": "maximum",
+    "maximum": "minimum",
+    "min": "max",
+    "max": "min",
+    "open": "close",
+    "close": "open",
+    "up": "down",
+    "down": "up",
+    "remote": "onsite",
+    "onsite": "remote",
+    "full": "part",
+    "part": "full",
+    "frontend": "backend",
+    "backend": "frontend",
+    "short": "detail",
+    "detail": "short",
+    "chalu": "band",
+    "band": "chalu",
+    "sahi": "galat",
+    "galat": "sahi",
+    "hindi": "english",
+    "english": "hindi",
+    "freshers": "experienced",
+    "experienced": "freshers",
+    "senior": "junior",
+    "junior": "senior",
+    "public": "private",
+    "private": "public",
+    "sync": "async",
+    "async": "sync",
+    "fast": "slow",
+    "slow": "fast",
+    "faster": "slower",
+    "slower": "faster",
+    "cheap": "expensive",
+    "cheapest": "expensive",
+    "expensive": "cheap",
+    "higher": "lower",
+    "lower": "higher",
+    "high": "low",
+    "low": "high",
+    "big": "small",
+    "small": "big",
+    "large": "small",
 }
+
+_MUTUALLY_EXCLUSIVE_GROUPS = (
+    frozenset({"remote", "onsite", "hybrid"}),
+    frozenset({"react", "vue", "angular", "svelte"}),
+    frozenset({"django", "flask", "fastapi", "express"}),
+    frozenset({"postgres", "postgresql", "mysql", "sqlite", "mongodb", "oracle"}),
+    frozenset({"redis", "memcached", "kafka", "rabbitmq"}),
+    frozenset({"aws", "gcp", "azure"}),
+)
+
+_SLOT_STOP_WORDS = frozenset({
+    "a", "an", "the", "my", "your", "our", "their", "this", "that", "these", "those",
+    "me", "you", "us", "them", "it", "all", "any", "some", "no", "not",
+    "portal", "exam", "api", "browser", "editor", "chrome", "code", "linux", "mac", "windows",
+    "sql", "dbms", "os", "git", "dynamic", "directed", "operating", "python", "java", "javascript",
+    "to", "in", "on", "at", "of", "for", "from", "with", "and", "or", "is", "are", "be",
+    "vs", "difference", "explained", "explain", "guide", "steps", "example", "basics",
+    "tutorial", "course", "jobs", "job", "intern", "internship", "internships", "developer",
+    "engineer", "role", "roles", "today", "yesterday", "tomorrow", "now", "detail", "short",
+    "kaise", "kya", "hai", "ho", "karo", "karna", "chahiye", "ke", "ka", "ki", "ko",
+    "renew", "login", "reset", "fix", "use", "get", "make", "build", "run", "install",
+    "reverse", "detect", "prevent", "deploy", "compile", "support", "receive", "sort", "scale",
+})
+
+_RELATIONAL_SLOT_RE = re.compile(
+    r"\b(in|at|near|of|for)\s+(new\s+[a-z]+|san\s+[a-z]+|los\s+[a-z]+|iiit\s+[a-z]+|iit\s+[a-z]+|nit\s+[a-z]+|[a-z][a-z0-9+.#-]{1,})\b"
+)
+_HINDI_LOC_RE = re.compile(r"\b([a-z]{3,})\s+(me|mein|ka|ki)\b")
+_TRAVEL_CONTEXT_RE = re.compile(r"\b(?:flight|flights|train|trains|bus|cab|taxi|route|travel|distance|drive|fly|ticket|from)\b")
+_ORDERED_ROUTE_RE = re.compile(r"\b(?:from\s+)?([a-z]{3,})\s+(?:to|se)\s+([a-z]{3,})\b")
+_SINGLE_PAIR_ENTITY_RE = re.compile(r"\bcompare\s+([a-z0-9]+)\s+and\s+([a-z0-9]+)\b")
+_NON_ENTITY_START_WORDS = frozenset({
+    "meri", "mera", "mere", "online", "campus", "hostel", "phone", "university",
+    "library", "office", "home", "student", "user", "team", "server", "client",
+})
 
 _COMMON_STOP_WORDS = frozenset({
     "what", "where", "when", "why", "who", "how", "which", "explain", "describe",
@@ -199,28 +330,65 @@ class ContextCompatibilityGate:
             langs.add("c#")
 
         temporal_buckets = set()
-        if any(t in lowered for t in _PRESENT_TEMPORALS):
+        if _PRESENT_TEMPORAL_RE.search(lowered):
             temporal_buckets.add("present")
-        if any(t in lowered for t in _PAST_TEMPORALS):
+        if _PAST_TEMPORAL_RE.search(lowered):
             temporal_buckets.add("past")
-        if any(t in lowered for t in _FUTURE_TEMPORALS):
+        if _FUTURE_TEMPORAL_RE.search(lowered):
             temporal_buckets.add("future")
+        if _HINDI_SHIFT_TEMPORAL_RE.search(lowered):
+            temporal_buckets.add("kal_shift")
 
         days = words & _DAYS_OF_WEEK
         quarters = words & _QUARTERS
         time_of_day = words & _TIME_OF_DAY
 
-        id_matches = set(_NUMBER_OR_ID_RE.findall(lowered))
+        id_matches = {g for tup in _NUMBER_OR_ID_RE.findall(lowered) for g in tup if g}
         numbers = set(_NUMERIC_TOKEN_RE.findall(lowered))
-        negations = words & _NEGATION_TOKENS
+        alphanum_codes = {
+            tok for tok in _ALPHANUM_CODE_RE.findall(lowered)
+            if tok not in {"c1", "o1", "o2", "p1", "p2"}
+        }
+        numbers |= alphanum_codes
 
-        # Extract capitalized named entities (excluding common sentence starters)
-        raw_cap_tokens = re.findall(r"\b[A-Z][a-zA-Z0-9_-]+\b", text)
+        negations = set(words & _NEGATION_TOKENS)
+        if _NEGATION_CONTRACTION_RE.search(lowered):
+            negations.add("not")
+        if _NON_PREFIX_RE.search(lowered):
+            negations.add("not")
+
+        # Extract capitalized named entities (skip ALL-CAPS shouting queries where casing carries no signal)
+        raw_cap_tokens = [] if text.isupper() else re.findall(r"\b[A-Z][a-zA-Z0-9_-]+\b", text)
         named_entities = {
             t.lower()
             for t in raw_cap_tokens
-            if t.lower() not in _COMMON_STOP_WORDS and len(t) > 1
+            if t.lower() not in _COMMON_STOP_WORDS and t.lower() not in _NON_ENTITY_START_WORDS and len(t) > 1
         }
+        # Extract lowercase relational/location/org slots keyed by preposition (only compared when BOTH queries use that slot)
+        slots: dict[str, set[str]] = {}
+        for prep, m in _RELATIONAL_SLOT_RE.findall(lowered):
+            slot = m.strip()
+            head = slot.split()[0]
+            if head not in _SLOT_STOP_WORDS and slot not in _PROG_LANGS and not re.fullmatch(r"\d+(?:st|nd|rd|th)?", slot):
+                slots.setdefault(prep, set()).add(slot)
+        for m, post in _HINDI_LOC_RE.findall(lowered):
+            if m not in _SLOT_STOP_WORDS and m not in _PROG_LANGS and m not in _NEGATION_TOKENS and m not in _NON_ENTITY_START_WORDS:
+                key = "hi_me" if post in ("me", "mein") else "hi_gen"
+                slots.setdefault(key, set()).add(m)
+        for a, b in _SINGLE_PAIR_ENTITY_RE.findall(lowered):
+            named_entities.update({a, b})
+
+        # Extract ordered travel routes ONLY when travel context is present (avoids "prior to expiry" / "places to visit")
+        routes = set()
+        if _TRAVEL_CONTEXT_RE.search(lowered):
+            for src, dst in _ORDERED_ROUTE_RE.findall(lowered):
+                if src not in _SLOT_STOP_WORDS and dst not in _SLOT_STOP_WORDS:
+                    routes.add((src, dst))
+
+        # Capture standalone college/campus prefixes (e.g. "iiit allahabad" vs "iiit hyderabad")
+        for inst in re.findall(r"\b(?:iiit|iit|nit)\s+([a-z]{3,})\b", lowered):
+            named_entities.add(inst)
+
         quantifiers = set(_QUANTIFIER_RE.findall(lowered))
 
         return {
@@ -234,6 +402,8 @@ class ContextCompatibilityGate:
             "numbers": numbers,
             "negations": negations,
             "named_entities": named_entities,
+            "slots": slots,
+            "routes": routes,
             "quantifiers": quantifiers,
         }
 
@@ -289,6 +459,25 @@ class ContextCompatibilityGate:
             if antonym and antonym in cand_ent["words"]:
                 return False, f"Antonym divergence: '{w}' vs '{antonym}'"
 
+        # Mutually exclusive mode / stack / cloud groups (e.g. react vs vue, remote vs hybrid)
+        for group in _MUTUALLY_EXCLUSIVE_GROUPS:
+            req_g = req_ent["words"] & group
+            cand_g = cand_ent["words"] & group
+            if (req_g or cand_g) and req_g != cand_g:
+                return False, f"Exclusive category divergence: {req_g} vs {cand_g}"
+
+        # Distinct action polarity (e.g. fail fast vs retry fast)
+        if ("fail" in req_ent["words"] and "retry" in cand_ent["words"]) or (
+            "retry" in req_ent["words"] and "fail" in cand_ent["words"]
+        ):
+            return False, "Action polarity divergence: 'fail' vs 'retry'"
+
+        # Ordered route divergence (e.g. "mumbai se pune" vs "pune se mumbai")
+        req_routes = req_ent.get("routes", set())
+        cand_routes = cand_ent.get("routes", set())
+        if (req_routes or cand_routes) and req_routes != cand_routes:
+            return False, f"Route direction divergence: {req_routes} vs {cand_routes}"
+
         # Check programming language divergence
         if req_ent["langs"] or cand_ent["langs"]:
             if req_ent["langs"] != cand_ent["langs"]:
@@ -324,12 +513,24 @@ class ContextCompatibilityGate:
             if req_ent["numbers"] != cand_ent["numbers"]:
                 return False, f"Numerical divergence: {req_ent['numbers']} vs {cand_ent['numbers']}"
 
-        # Check named entities / proper nouns divergence (e.g. France vs Germany)
+        # Check relational/location slots (only compared when BOTH queries contain the same preposition slot,
+        # catching "jobs in pune" vs "jobs in mumbai" and "jobs in Pune" vs "jobs in mumbai" without killing paraphrase recall)
+        req_slots = req_ent.get("slots", {})
+        cand_slots = cand_ent.get("slots", {})
+        for prep in set(req_slots) & set(cand_slots):
+            if req_slots[prep] != cand_slots[prep]:
+                return False, f"Slot '{prep}' divergence: {req_slots[prep]} vs {cand_slots[prep]}"
+
+        # Check named entities / proper nouns divergence symmetrically (e.g. France vs Germany, Pune vs mumbai)
         req_ne = req_ent.get("named_entities", set())
         cand_ne = cand_ent.get("named_entities", set())
-        if req_ne or cand_ne:
-            if req_ne and cand_ne and req_ne != cand_ne:
-                return False, f"Named entity divergence: {req_ne} vs {cand_ne}"
+        # Ignore asymmetric capitalization when the same token already matched as a shared slot (e.g. "Pune" vs "pune" in "in pune")
+        shared_slot_vals = set().union(*[req_slots[p] & cand_slots[p] for p in set(req_slots) & set(cand_slots)]) if (req_slots and cand_slots) else set()
+        req_ne_clean = req_ne - shared_slot_vals
+        cand_ne_clean = cand_ne - shared_slot_vals
+        if (req_ne_clean or cand_ne_clean) and req_ne_clean != cand_ne_clean:
+            # If one side is purely capitalized proper nouns and the other has no matching slot, reject symmetrically
+            return False, f"Named entity divergence: {req_ne_clean} vs {cand_ne_clean}"
 
         # Check quantifier divergence (e.g. top 5 vs top 10)
         req_q = req_ent.get("quantifiers", set())

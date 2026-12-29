@@ -249,3 +249,49 @@ def test_layer1_exact_vs_layer2_semantic_routing(cache: TwoLayerContextCache):
     assert semantic_res["hit"] is True
     assert semantic_res["layer"] == 2
     assert semantic_res["match_type"] == "semantic"
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("query_a", "query_b", "should_hit"),
+    [
+        # Lowercase & mixed-case location/entity slots (Gaurav's example)
+        ("jobs in pune", "jobs in mumbai", False),
+        ("jobs in Pune", "jobs in mumbai", False),
+        ("pg rent in lucknow", "pg rent in bhopal", False),
+        ("internships at zoho", "internships at freshworks", False),
+        ("jobs in pune", "job openings in pune", True),
+        ("best places in kochi", "top places to visit in kochi", True),
+        # Negation contractions & Hinglish
+        ("jobs in pune", "jobs not in pune", False),
+        ("can login to portal", "can't login to portal", False),
+        ("don't include css", "include css", False),
+        ("don't use global variables", "do not use global variables", True),
+        ("remote jobs", "non-remote jobs", False),
+        ("pune me jobs", "mumbai me jobs", False),
+        ("kal ka weather delhi", "aaj ka weather delhi", False),
+        ("mumbai se pune train", "pune se mumbai train", False),
+        ("flights from delhi to mumbai", "delhi to mumbai flights", True),
+        # Substring & 'vs' regressions
+        ("i know python basics", "i know python fundamentals", True),
+        ("difference between tcp and udp", "tcp vs udp difference", True),
+    ],
+)
+def test_messy_lowercase_and_hinglish_gates(query_a: str, query_b: str, should_hit: bool):
+    """Regression suite from messy lowercase & Hinglish query evaluation."""
+    embedder = SemanticEmbedder(use_st=False)
+    two_layer = TwoLayerContextCache(embedder=embedder)
+    two_layer.insert(
+        CachedEntryMetadata(
+            cache_id=900,
+            question=query_a,
+            normalized=normalize_query_text(query_a),
+            answer="seeded answer",
+            scope_id="public",
+            model_id="auto",
+            system_prompt_hash="none",
+            format_constraint="none",
+        )
+    )
+    res = two_layer.lookup(query=query_b, scope_id="public", threshold_override=0.55)
+    assert res["hit"] is should_hit, f"{query_a!r} vs {query_b!r}: got {res}"

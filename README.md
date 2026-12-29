@@ -53,7 +53,11 @@ Most LLM cost savers game headline bills in **three predictable ways**:
 ### 01 &nbsp;·&nbsp; 9-Gate Semantic Cache *(Zero False Hits on 350 Traps)*
 Tenant scope and multi-turn conversation history form hard partition keys so answers never bleed across users or earlier turns. Exact hits return in **`< 0.15 ms`**.
 
-On semantic lookup, the top five vector candidates must pass **9 deterministic compatibility gates** (system prompt, output format, model, negation and antonyms including Hinglish fillers, language, temporal bucket, IDs, numbers, and proper nouns) before reuse. Across **430 evaluation pairs** (`350` adversarial traps, `80` positives) at production threshold `0.55`, false hits stay at **`0`** (Wilson 95% CI upper bound **`1.09%`**, `100%` precision, **`25.0%` recall**; `50.0%` recall at `0.40` with `0` false hits).
+On semantic lookup, the top five vector candidates must pass **9 deterministic compatibility gates** (system prompt, output format, model, negation and contractions including Hinglish, language, temporal bucket, IDs, numbers, and location/entity slots) before reuse.
+
+- **Curated 430-pair suite (`0.55`):** `0 / 350` false hits (Wilson 95% CI upper **`1.09%`**), **`100%` precision**, **`50.0%` recall** (up from `25.0%` after fixing substring and fake-ID bugs).
+- **Messy lowercase & Hinglish suite (`200` pairs, `140` traps):** before hardening, **`96 / 140` (`68.6%` FPR)** leaked through (e.g., `"jobs in pune"` vs `"jobs in mumbai"`, `"can't"` vs `"can"`, `"mumbai se pune"` vs `"pune se mumbai"`). After adding lowercase relational slots, symmetric entity checks, travel-scoped route ordering, word-boundary temporals, and negation contractions: **`0 / 140` (`0.0%` FPR**, Wilson CI upper **`2.67%`**), **`80.0%` recall** (up from `78.3%`), **`0.041 ms` p50** (`+0.006 ms`).
+- **Residual limit on unseen noun swaps:** non-slot lowercase nouns (e.g., `"best pizza in pune"` vs `"best burger in pune"`) can still collide at lexical similarity `0.61`, which is where a lightweight cross-encoder earns its cost.
 
 ---
 
@@ -84,7 +88,7 @@ Clear scope beats inflated claims. Here is exactly what Token Optimiser v1 does 
 
 | Area | Current v1 Reality | Path to Multi-Tenant Production |
 | :--- | :--- | :--- |
-| **Rule-based cache gates** | Static antonym maps and capitalization-based entity checks trade recall (`25.0%` at `0.55`, `50.0%` at `0.40`) for zero-GPU speed | Optional lightweight cross-encoder on borderline misses |
+| **Rule-based cache gates** | Lowercase slots, contractions, and routes catch `140 / 140` messy traps (`50%` recall curated, `80%` messy); non-slot lowercase noun swaps (e.g., `"pizza"` vs `"burger"`) remain a lexical blind spot | Lightweight cross-encoder on borderline misses + real-traffic shadow log |
 | **Multi-turn hashing** | Exact prefix hashing prevents history leaks, so rephrased earlier turns never hit cache | Canonical turn summarization with versioned history keys |
 | **Sampling & creative tasks** | Fixed budgets clip open-ended prose; caching stays disabled when temperature is above zero | Opt-out policies by task class and streaming-aware budgets |
 | **Auth & rate limiting** | Plain key comparison with a dev key-prefix fallback; in-memory limiter with test-header override; unauthenticated local Redis | Hashed key store, constant-time checks, Redis-backed limiter & ACL auth |
@@ -116,7 +120,7 @@ npm run benchmark:all   # Re-runs the full local benchmark suite
 | **Backend** | Python 3.11+, FastAPI, Uvicorn, scikit-learn, `sklearn-crfsuite`, `tiktoken`, Redis |
 | **Frontend** | React 19, TypeScript 5.8, Tailwind CSS v4, Recharts, Vite |
 | **Runtime** | Docker Compose, SQLite runtime store, Redis 7 (optional semantic & compression extras) |
-| **Verification** | Pytest + Ruff (`backend`), Vitest + `tsc` (`frontend`), 880 JSONL evaluation cases |
+| **Verification** | Pytest (`287` passing) + Ruff, Vitest + `tsc` (`frontend`), `1,080` JSONL evaluation cases (`430` curated + `200` messy + `450` suite/routing) |
 
 #### Cost per Correct Task *(250-task suite: HumanEval, GSM8K, IndicQA, HotpotQA, JSON)*
 

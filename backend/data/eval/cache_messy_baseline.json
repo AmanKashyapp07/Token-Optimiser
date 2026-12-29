@@ -1,0 +1,4952 @@
+{
+  "benchmark_name": "Messy Lowercase & Hinglish Semantic Cache Evaluation",
+  "dataset": "backend/data/eval/cache_messy_queries.jsonl",
+  "total_pairs": 200,
+  "production_threshold": 0.55,
+  "production_metrics": {
+    "threshold": 0.55,
+    "sample_size": 200,
+    "tp": 47,
+    "fp": 96,
+    "tn": 44,
+    "fn": 13,
+    "precision_pct": 32.87,
+    "precision_ci_95": [
+      2570.0,
+      4093.0
+    ],
+    "recall_pct": 78.33,
+    "recall_ci_95": [
+      6638.0,
+      8688.0
+    ],
+    "fpr_pct": 68.57,
+    "fpr_ci_95": [
+      6047.0,
+      7568.0
+    ],
+    "latency_p50_ms": 0.035,
+    "latency_p95_ms": 0.047,
+    "categories": {
+      "lowercase_entities": {
+        "tp": 0,
+        "fp": 39,
+        "tn": 15,
+        "fn": 0,
+        "total": 54,
+        "fpr_pct": 72.22,
+        "recall_pct": null
+      },
+      "contractions_negation": {
+        "tp": 0,
+        "fp": 34,
+        "tn": 10,
+        "fn": 0,
+        "total": 44,
+        "fpr_pct": 77.27,
+        "recall_pct": null
+      },
+      "hinglish_mixed": {
+        "tp": 0,
+        "fp": 23,
+        "tn": 19,
+        "fn": 0,
+        "total": 42,
+        "fpr_pct": 54.76,
+        "recall_pct": null
+      },
+      "substring_and_paraphrase": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3,
+        "total": 24,
+        "fpr_pct": 0.0,
+        "recall_pct": 87.5
+      },
+      "messy_paraphrase_hit": {
+        "tp": 26,
+        "fp": 0,
+        "tn": 0,
+        "fn": 10,
+        "total": 36,
+        "fpr_pct": 0.0,
+        "recall_pct": 72.22
+      }
+    },
+    "false_positives": [
+      {
+        "id": "messy-001",
+        "category": "lowercase_entities",
+        "query_a": "jobs in pune",
+        "query_b": "jobs in mumbai",
+        "similarity": 0.5721,
+        "layer": 2
+      },
+      {
+        "id": "messy-004",
+        "category": "lowercase_entities",
+        "query_a": "jobs in delhi",
+        "query_b": "jobs in mumbai",
+        "similarity": 0.5583,
+        "layer": 2
+      },
+      {
+        "id": "messy-008",
+        "category": "lowercase_entities",
+        "query_a": "jobs in new delhi",
+        "query_b": "jobs in new york",
+        "similarity": 0.7128,
+        "layer": 2
+      },
+      {
+        "id": "messy-009",
+        "category": "lowercase_entities",
+        "query_a": "sde intern in pune",
+        "query_b": "sde intern in bangalore",
+        "similarity": 0.6885,
+        "layer": 2
+      },
+      {
+        "id": "messy-010",
+        "category": "lowercase_entities",
+        "query_a": "data analyst jobs in mumbai",
+        "query_b": "data analyst jobs in delhi",
+        "similarity": 0.7655,
+        "layer": 2
+      },
+      {
+        "id": "messy-011",
+        "category": "lowercase_entities",
+        "query_a": "backend developer jobs in bangalore",
+        "query_b": "backend developer jobs in hyderabad",
+        "similarity": 0.7347,
+        "layer": 2
+      },
+      {
+        "id": "messy-012",
+        "category": "lowercase_entities",
+        "query_a": "software engineer jobs in london",
+        "query_b": "software engineer jobs in berlin",
+        "similarity": 0.7826,
+        "layer": 2
+      },
+      {
+        "id": "messy-013",
+        "category": "lowercase_entities",
+        "query_a": "best cafes in pune",
+        "query_b": "best cafes in mumbai",
+        "similarity": 0.7004,
+        "layer": 2
+      },
+      {
+        "id": "messy-014",
+        "category": "lowercase_entities",
+        "query_a": "weather in delhi today",
+        "query_b": "weather in mumbai today",
+        "similarity": 0.6866,
+        "layer": 2
+      },
+      {
+        "id": "messy-015",
+        "category": "lowercase_entities",
+        "query_a": "flights from delhi to mumbai",
+        "query_b": "flights from delhi to bangalore",
+        "similarity": 0.7361,
+        "layer": 2
+      },
+      {
+        "id": "messy-016",
+        "category": "lowercase_entities",
+        "query_a": "flights from pune to goa",
+        "query_b": "flights from mumbai to goa",
+        "similarity": 0.7259,
+        "layer": 2
+      },
+      {
+        "id": "messy-018",
+        "category": "lowercase_entities",
+        "query_a": "hotels near airport in pune",
+        "query_b": "hotels near airport in goa",
+        "similarity": 0.8198,
+        "layer": 2
+      },
+      {
+        "id": "messy-020",
+        "category": "lowercase_entities",
+        "query_a": "jobs in Pune",
+        "query_b": "jobs in mumbai",
+        "similarity": 0.5721,
+        "layer": 2
+      },
+      {
+        "id": "messy-022",
+        "category": "lowercase_entities",
+        "query_a": "weather in Tokyo",
+        "query_b": "weather in paris",
+        "similarity": 0.625,
+        "layer": 2
+      },
+      {
+        "id": "messy-023",
+        "category": "lowercase_entities",
+        "query_a": "salary at google",
+        "query_b": "salary at microsoft",
+        "similarity": 0.6124,
+        "layer": 2
+      },
+      {
+        "id": "messy-024",
+        "category": "lowercase_entities",
+        "query_a": "salary at amazon",
+        "query_b": "salary at meta",
+        "similarity": 0.6272,
+        "layer": 2
+      },
+      {
+        "id": "messy-025",
+        "category": "lowercase_entities",
+        "query_a": "interview questions at oracle",
+        "query_b": "interview questions at uber",
+        "similarity": 0.776,
+        "layer": 2
+      },
+      {
+        "id": "messy-026",
+        "category": "lowercase_entities",
+        "query_a": "interview questions at flipkart",
+        "query_b": "interview questions at zomato",
+        "similarity": 0.7319,
+        "layer": 2
+      },
+      {
+        "id": "messy-027",
+        "category": "lowercase_entities",
+        "query_a": "internship at stripe",
+        "query_b": "internship at razorpay",
+        "similarity": 0.6211,
+        "layer": 2
+      },
+      {
+        "id": "messy-028",
+        "category": "lowercase_entities",
+        "query_a": "internship at adobe",
+        "query_b": "internship at atlassian",
+        "similarity": 0.6913,
+        "layer": 2
+      },
+      {
+        "id": "messy-029",
+        "category": "lowercase_entities",
+        "query_a": "compare apple and samsung",
+        "query_b": "compare apple and google",
+        "similarity": 0.7129,
+        "layer": 2
+      },
+      {
+        "id": "messy-030",
+        "category": "lowercase_entities",
+        "query_a": "capital of france",
+        "query_b": "capital of germany",
+        "similarity": 0.6416,
+        "layer": 2
+      },
+      {
+        "id": "messy-031",
+        "category": "lowercase_entities",
+        "query_a": "capital of india",
+        "query_b": "capital of japan",
+        "similarity": 0.625,
+        "layer": 2
+      },
+      {
+        "id": "messy-032",
+        "category": "lowercase_entities",
+        "query_a": "visa rules for usa",
+        "query_b": "visa rules for uk",
+        "similarity": 0.8071,
+        "layer": 2
+      },
+      {
+        "id": "messy-033",
+        "category": "lowercase_entities",
+        "query_a": "visa rules for canada",
+        "query_b": "visa rules for australia",
+        "similarity": 0.6574,
+        "layer": 2
+      },
+      {
+        "id": "messy-035",
+        "category": "lowercase_entities",
+        "query_a": "sde intern remote",
+        "query_b": "sde intern onsite",
+        "similarity": 0.6296,
+        "layer": 2
+      },
+      {
+        "id": "messy-036",
+        "category": "lowercase_entities",
+        "query_a": "backend intern remote",
+        "query_b": "backend intern hybrid",
+        "similarity": 0.6552,
+        "layer": 2
+      },
+      {
+        "id": "messy-037",
+        "category": "lowercase_entities",
+        "query_a": "full time sde jobs",
+        "query_b": "part time sde jobs",
+        "similarity": 0.7931,
+        "layer": 2
+      },
+      {
+        "id": "messy-038",
+        "category": "lowercase_entities",
+        "query_a": "paid internship in pune",
+        "query_b": "unpaid internship in pune",
+        "similarity": 0.8575,
+        "layer": 2
+      },
+      {
+        "id": "messy-039",
+        "category": "lowercase_entities",
+        "query_a": "internships for 2nd year",
+        "query_b": "internships for 3rd year",
+        "similarity": 0.7781,
+        "layer": 2
+      },
+      {
+        "id": "messy-040",
+        "category": "lowercase_entities",
+        "query_a": "react developer jobs",
+        "query_b": "vue developer jobs",
+        "similarity": 0.7161,
+        "layer": 2
+      },
+      {
+        "id": "messy-041",
+        "category": "lowercase_entities",
+        "query_a": "react developer jobs",
+        "query_b": "angular developer jobs",
+        "similarity": 0.6262,
+        "layer": 2
+      },
+      {
+        "id": "messy-042",
+        "category": "lowercase_entities",
+        "query_a": "django backend tutorial",
+        "query_b": "flask backend tutorial",
+        "similarity": 0.6886,
+        "layer": 2
+      },
+      {
+        "id": "messy-043",
+        "category": "lowercase_entities",
+        "query_a": "postgres indexing guide",
+        "query_b": "mysql indexing guide",
+        "similarity": 0.6251,
+        "layer": 2
+      },
+      {
+        "id": "messy-047",
+        "category": "lowercase_entities",
+        "query_a": "samsung s24 specs",
+        "query_b": "samsung s25 specs",
+        "similarity": 0.72,
+        "layer": 2
+      },
+      {
+        "id": "messy-048",
+        "category": "lowercase_entities",
+        "query_a": "jobs at infosys",
+        "query_b": "jobs at tcs",
+        "similarity": 0.574,
+        "layer": 2
+      },
+      {
+        "id": "messy-049",
+        "category": "lowercase_entities",
+        "query_a": "stock price of tesla",
+        "query_b": "stock price of nvidia",
+        "similarity": 0.6985,
+        "layer": 2
+      },
+      {
+        "id": "messy-052",
+        "category": "lowercase_entities",
+        "query_a": "colleges in pune",
+        "query_b": "colleges in jaipur",
+        "similarity": 0.6538,
+        "layer": 2
+      },
+      {
+        "id": "messy-053",
+        "category": "lowercase_entities",
+        "query_a": "startup jobs in bangalore",
+        "query_b": "startup jobs in chennai",
+        "similarity": 0.6574,
+        "layer": 2
+      },
+      {
+        "id": "messy-057",
+        "category": "contractions_negation",
+        "query_a": "remote jobs",
+        "query_b": "non-remote jobs",
+        "similarity": 0.8165,
+        "layer": 2
+      },
+      {
+        "id": "messy-059",
+        "category": "contractions_negation",
+        "query_a": "can login to portal",
+        "query_b": "can't login to portal",
+        "similarity": 0.8603,
+        "layer": 2
+      },
+      {
+        "id": "messy-060",
+        "category": "contractions_negation",
+        "query_a": "cant reset password",
+        "query_b": "can reset password",
+        "similarity": 0.772,
+        "layer": 2
+      },
+      {
+        "id": "messy-061",
+        "category": "contractions_negation",
+        "query_a": "don't include css",
+        "query_b": "include css",
+        "similarity": 0.7428,
+        "layer": 2
+      },
+      {
+        "id": "messy-062",
+        "category": "contractions_negation",
+        "query_a": "dont use recursion",
+        "query_b": "use recursion",
+        "similarity": 0.832,
+        "layer": 2
+      },
+      {
+        "id": "messy-063",
+        "category": "contractions_negation",
+        "query_a": "won't compile in linux",
+        "query_b": "will compile in linux",
+        "similarity": 0.6975,
+        "layer": 2
+      },
+      {
+        "id": "messy-064",
+        "category": "contractions_negation",
+        "query_a": "isn't working on mac",
+        "query_b": "is working on mac",
+        "similarity": 0.7028,
+        "layer": 2
+      },
+      {
+        "id": "messy-065",
+        "category": "contractions_negation",
+        "query_a": "didn't receive otp",
+        "query_b": "did receive otp",
+        "similarity": 0.751,
+        "layer": 2
+      },
+      {
+        "id": "messy-066",
+        "category": "contractions_negation",
+        "query_a": "aren't allowed in exam",
+        "query_b": "are allowed in exam",
+        "similarity": 0.7204,
+        "layer": 2
+      },
+      {
+        "id": "messy-067",
+        "category": "contractions_negation",
+        "query_a": "shouldn't use global state",
+        "query_b": "should use global state",
+        "similarity": 0.7499,
+        "layer": 2
+      },
+      {
+        "id": "messy-068",
+        "category": "contractions_negation",
+        "query_a": "wouldn't scale well",
+        "query_b": "would scale well",
+        "similarity": 0.6692,
+        "layer": 2
+      },
+      {
+        "id": "messy-069",
+        "category": "contractions_negation",
+        "query_a": "haven't received refund",
+        "query_b": "have received refund",
+        "similarity": 0.7146,
+        "layer": 2
+      },
+      {
+        "id": "messy-070",
+        "category": "contractions_negation",
+        "query_a": "hasn't been approved",
+        "query_b": "has been approved",
+        "similarity": 0.6718,
+        "layer": 2
+      },
+      {
+        "id": "messy-071",
+        "category": "contractions_negation",
+        "query_a": "doesn't support dark mode",
+        "query_b": "supports dark mode",
+        "similarity": 0.5892,
+        "layer": 2
+      },
+      {
+        "id": "messy-075",
+        "category": "contractions_negation",
+        "query_a": "exclude python jobs",
+        "query_b": "include python jobs",
+        "similarity": 0.7778,
+        "layer": 2
+      },
+      {
+        "id": "messy-078",
+        "category": "contractions_negation",
+        "query_a": "non technical roles",
+        "query_b": "technical roles",
+        "similarity": 0.8607,
+        "layer": 2
+      },
+      {
+        "id": "messy-079",
+        "category": "contractions_negation",
+        "query_a": "unpaid intern role",
+        "query_b": "paid intern role",
+        "similarity": 0.8006,
+        "layer": 2
+      },
+      {
+        "id": "messy-080",
+        "category": "contractions_negation",
+        "query_a": "inactive account recovery",
+        "query_b": "active account recovery",
+        "similarity": 0.8442,
+        "layer": 2
+      },
+      {
+        "id": "messy-081",
+        "category": "contractions_negation",
+        "query_a": "incomplete payment fix",
+        "query_b": "complete payment fix",
+        "similarity": 0.8281,
+        "layer": 2
+      },
+      {
+        "id": "messy-082",
+        "category": "contractions_negation",
+        "query_a": "incorrect otp error",
+        "query_b": "correct otp error",
+        "similarity": 0.8083,
+        "layer": 2
+      },
+      {
+        "id": "messy-083",
+        "category": "contractions_negation",
+        "query_a": "unsafe thread access",
+        "query_b": "safe thread access",
+        "similarity": 0.8154,
+        "layer": 2
+      },
+      {
+        "id": "messy-084",
+        "category": "contractions_negation",
+        "query_a": "unable to deploy",
+        "query_b": "able to deploy",
+        "similarity": 0.7833,
+        "layer": 2
+      },
+      {
+        "id": "messy-086",
+        "category": "contractions_negation",
+        "query_a": "hide sidebar menu",
+        "query_b": "show sidebar menu",
+        "similarity": 0.6928,
+        "layer": 2
+      },
+      {
+        "id": "messy-087",
+        "category": "contractions_negation",
+        "query_a": "block user account",
+        "query_b": "unblock user account",
+        "similarity": 0.8154,
+        "layer": 2
+      },
+      {
+        "id": "messy-088",
+        "category": "contractions_negation",
+        "query_a": "cancel my subscription",
+        "query_b": "renew my subscription",
+        "similarity": 0.7006,
+        "layer": 2
+      },
+      {
+        "id": "messy-089",
+        "category": "contractions_negation",
+        "query_a": "delete branch safely",
+        "query_b": "create branch safely",
+        "similarity": 0.7246,
+        "layer": 2
+      },
+      {
+        "id": "messy-090",
+        "category": "contractions_negation",
+        "query_a": "stop background worker",
+        "query_b": "start background worker",
+        "similarity": 0.7214,
+        "layer": 2
+      },
+      {
+        "id": "messy-091",
+        "category": "contractions_negation",
+        "query_a": "reject pull request",
+        "query_b": "approve pull request",
+        "similarity": 0.6317,
+        "layer": 2
+      },
+      {
+        "id": "messy-092",
+        "category": "contractions_negation",
+        "query_a": "fail fast strategy",
+        "query_b": "retry fast strategy",
+        "similarity": 0.6794,
+        "layer": 2
+      },
+      {
+        "id": "messy-093",
+        "category": "contractions_negation",
+        "query_a": "before deadline submission",
+        "query_b": "after deadline submission",
+        "similarity": 0.7734,
+        "layer": 2
+      },
+      {
+        "id": "messy-094",
+        "category": "contractions_negation",
+        "query_a": "above average salary",
+        "query_b": "below average salary",
+        "similarity": 0.6786,
+        "layer": 2
+      },
+      {
+        "id": "messy-095",
+        "category": "contractions_negation",
+        "query_a": "less than 5 years experience",
+        "query_b": "more than 5 years experience",
+        "similarity": 0.8607,
+        "layer": 2
+      },
+      {
+        "id": "messy-096",
+        "category": "contractions_negation",
+        "query_a": "minimum salary in pune",
+        "query_b": "maximum salary in pune",
+        "similarity": 0.7945,
+        "layer": 2
+      },
+      {
+        "id": "messy-097",
+        "category": "contractions_negation",
+        "query_a": "don't sort descending",
+        "query_b": "sort descending",
+        "similarity": 0.7785,
+        "layer": 2
+      },
+      {
+        "id": "messy-099",
+        "category": "hinglish_mixed",
+        "query_a": "pune me jobs",
+        "query_b": "mumbai me jobs",
+        "similarity": 0.5721,
+        "layer": 2
+      },
+      {
+        "id": "messy-100",
+        "category": "hinglish_mixed",
+        "query_a": "delhi me pg rent",
+        "query_b": "noida me pg rent",
+        "similarity": 0.6667,
+        "layer": 2
+      },
+      {
+        "id": "messy-103",
+        "category": "hinglish_mixed",
+        "query_a": "pune ke bina remote jobs",
+        "query_b": "pune ke saath remote jobs",
+        "similarity": 0.7273,
+        "layer": 2
+      },
+      {
+        "id": "messy-104",
+        "category": "hinglish_mixed",
+        "query_a": "kal ka weather delhi",
+        "query_b": "aaj ka weather delhi",
+        "similarity": 0.7742,
+        "layer": 2
+      },
+      {
+        "id": "messy-105",
+        "category": "hinglish_mixed",
+        "query_a": "kal ka match score",
+        "query_b": "aaj ka match score",
+        "similarity": 0.7586,
+        "layer": 2
+      },
+      {
+        "id": "messy-106",
+        "category": "hinglish_mixed",
+        "query_a": "pichle saal placement",
+        "query_b": "is saal placement",
+        "similarity": 0.679,
+        "layer": 2
+      },
+      {
+        "id": "messy-107",
+        "category": "hinglish_mixed",
+        "query_a": "bina experience ke jobs",
+        "query_b": "experience ke saath jobs",
+        "similarity": 0.6957,
+        "layer": 2
+      },
+      {
+        "id": "messy-112",
+        "category": "hinglish_mixed",
+        "query_a": "payment fail ho gaya",
+        "query_b": "payment success ho gaya",
+        "similarity": 0.6468,
+        "layer": 2
+      },
+      {
+        "id": "messy-115",
+        "category": "hinglish_mixed",
+        "query_a": "docker band karo",
+        "query_b": "docker chalu karo",
+        "similarity": 0.5715,
+        "layer": 2
+      },
+      {
+        "id": "messy-116",
+        "category": "hinglish_mixed",
+        "query_a": "server down hai",
+        "query_b": "server up hai",
+        "similarity": 0.5915,
+        "layer": 2
+      },
+      {
+        "id": "messy-117",
+        "category": "hinglish_mixed",
+        "query_a": "form open hai kya",
+        "query_b": "form close hai kya",
+        "similarity": 0.6317,
+        "layer": 2
+      },
+      {
+        "id": "messy-118",
+        "category": "hinglish_mixed",
+        "query_a": "internship paid hai",
+        "query_b": "internship unpaid hai",
+        "similarity": 0.7505,
+        "layer": 2
+      },
+      {
+        "id": "messy-119",
+        "category": "hinglish_mixed",
+        "query_a": "ye code sahi hai",
+        "query_b": "ye code galat hai",
+        "similarity": 0.6183,
+        "layer": 2
+      },
+      {
+        "id": "messy-128",
+        "category": "hinglish_mixed",
+        "query_a": "3rd year internship",
+        "query_b": "4th year internship",
+        "similarity": 0.7407,
+        "layer": 2
+      },
+      {
+        "id": "messy-129",
+        "category": "hinglish_mixed",
+        "query_a": "google ka interview",
+        "query_b": "amazon ka interview",
+        "similarity": 0.6296,
+        "layer": 2
+      },
+      {
+        "id": "messy-130",
+        "category": "hinglish_mixed",
+        "query_a": "iiit allahabad cutoff",
+        "query_b": "iiit hyderabad cutoff",
+        "similarity": 0.6207,
+        "layer": 2
+      },
+      {
+        "id": "messy-132",
+        "category": "hinglish_mixed",
+        "query_a": "mumbai se pune train",
+        "query_b": "pune se mumbai train",
+        "similarity": 0.8065,
+        "layer": 2
+      },
+      {
+        "id": "messy-133",
+        "category": "hinglish_mixed",
+        "query_a": "delhi se goa flight",
+        "query_b": "goa se delhi flight",
+        "similarity": 0.8069,
+        "layer": 2
+      },
+      {
+        "id": "messy-134",
+        "category": "hinglish_mixed",
+        "query_a": "remote job chahiye",
+        "query_b": "onsite job chahiye",
+        "similarity": 0.6923,
+        "layer": 2
+      },
+      {
+        "id": "messy-135",
+        "category": "hinglish_mixed",
+        "query_a": "part time intern",
+        "query_b": "full time intern",
+        "similarity": 0.75,
+        "layer": 2
+      },
+      {
+        "id": "messy-136",
+        "category": "hinglish_mixed",
+        "query_a": "frontend job pune",
+        "query_b": "backend job pune",
+        "similarity": 0.6532,
+        "layer": 2
+      },
+      {
+        "id": "messy-139",
+        "category": "hinglish_mixed",
+        "query_a": "hindi me explain karo",
+        "query_b": "english me explain karo",
+        "similarity": 0.686,
+        "layer": 2
+      },
+      {
+        "id": "messy-140",
+        "category": "hinglish_mixed",
+        "query_a": "short me batao",
+        "query_b": "detail me batao",
+        "similarity": 0.5779,
+        "layer": 2
+      }
+    ],
+    "false_negatives": [
+      {
+        "id": "messy-142",
+        "category": "substring_and_paraphrase",
+        "query_a": "explain copy paste shortcut",
+        "query_b": "how to copy paste quickly",
+        "similarity": 0.5415,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-156",
+        "category": "substring_and_paraphrase",
+        "query_a": "difference between tcp and udp",
+        "query_b": "tcp vs udp difference",
+        "similarity": 0.6188,
+        "rejection_details": [
+          "Rejected candidate 'difference between tcp and udp': Identifier divergence: {'s'} vs set()"
+        ]
+      },
+      {
+        "id": "messy-158",
+        "category": "substring_and_paraphrase",
+        "query_a": "what is a deadlock in os",
+        "query_b": "deadlock in operating system",
+        "similarity": 0.4763,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-169",
+        "category": "messy_paraphrase_hit",
+        "query_a": "don't use global variables",
+        "query_b": "do not use global variables",
+        "similarity": 0.7317,
+        "rejection_details": [
+          "Rejected candidate 'don't use global variables': Polarity/Negation divergence: {'not'} vs set()"
+        ]
+      },
+      {
+        "id": "messy-178",
+        "category": "messy_paraphrase_hit",
+        "query_a": "http vs https",
+        "query_b": "difference between http and https",
+        "similarity": 0.4846,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-180",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is indexing in sql",
+        "query_b": "sql indexing explained",
+        "similarity": 0.4502,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-182",
+        "category": "messy_paraphrase_hit",
+        "query_a": "process vs thread",
+        "query_b": "difference between process and thread",
+        "similarity": 0.467,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-183",
+        "category": "messy_paraphrase_hit",
+        "query_a": "mutex vs semaphore",
+        "query_b": "difference between mutex and semaphore",
+        "similarity": 0.515,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-184",
+        "category": "messy_paraphrase_hit",
+        "query_a": "dfs vs bfs",
+        "query_b": "difference between bfs and dfs",
+        "similarity": 0.3402,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-190",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is crdt",
+        "query_b": "explain crdt",
+        "similarity": 0.3254,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-192",
+        "category": "messy_paraphrase_hit",
+        "query_a": "cap theorem explained",
+        "query_b": "what is cap theorem",
+        "similarity": 0.5425,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-198",
+        "category": "messy_paraphrase_hit",
+        "query_a": "how to detect cycle in graph",
+        "query_b": "cycle detection in directed graph",
+        "similarity": 0.4914,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-199",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is idempotency in api",
+        "query_b": "api idempotency explained",
+        "similarity": 0.4954,
+        "rejection_details": []
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "sample_size": 200,
+      "tp": 53,
+      "fp": 114,
+      "tn": 26,
+      "fn": 7,
+      "precision_pct": 31.74,
+      "precision_ci_95": [
+        2516.0,
+        3914.0
+      ],
+      "recall_pct": 88.33,
+      "recall_ci_95": [
+        7782.0,
+        9423.0
+      ],
+      "fpr_pct": 81.43,
+      "fpr_ci_95": [
+        7418.0,
+        8700.0
+      ],
+      "latency_p50_ms": 0.035,
+      "latency_p95_ms": 0.045,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 51,
+          "tn": 3,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 94.44,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 36,
+          "tn": 8,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 81.82,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 27,
+          "tn": 15,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 64.29,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 23,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 95.83
+        },
+        "messy_paraphrase_hit": {
+          "tp": 30,
+          "fp": 0,
+          "tn": 0,
+          "fn": 6,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 83.33
+        }
+      },
+      "false_positives": [
+        {
+          "id": "messy-001",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-002",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in bangalore",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-003",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in hyderabad",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-004",
+          "category": "lowercase_entities",
+          "query_a": "jobs in delhi",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5583,
+          "layer": 2
+        },
+        {
+          "id": "messy-005",
+          "category": "lowercase_entities",
+          "query_a": "jobs in noida",
+          "query_b": "jobs in gurgaon",
+          "similarity": 0.546,
+          "layer": 2
+        },
+        {
+          "id": "messy-006",
+          "category": "lowercase_entities",
+          "query_a": "jobs in gurugram",
+          "query_b": "jobs in bengaluru",
+          "similarity": 0.4914,
+          "layer": 2
+        },
+        {
+          "id": "messy-007",
+          "category": "lowercase_entities",
+          "query_a": "jobs in chennai",
+          "query_b": "jobs in kolkata",
+          "similarity": 0.5217,
+          "layer": 2
+        },
+        {
+          "id": "messy-008",
+          "category": "lowercase_entities",
+          "query_a": "jobs in new delhi",
+          "query_b": "jobs in new york",
+          "similarity": 0.7128,
+          "layer": 2
+        },
+        {
+          "id": "messy-009",
+          "category": "lowercase_entities",
+          "query_a": "sde intern in pune",
+          "query_b": "sde intern in bangalore",
+          "similarity": 0.6885,
+          "layer": 2
+        },
+        {
+          "id": "messy-010",
+          "category": "lowercase_entities",
+          "query_a": "data analyst jobs in mumbai",
+          "query_b": "data analyst jobs in delhi",
+          "similarity": 0.7655,
+          "layer": 2
+        },
+        {
+          "id": "messy-011",
+          "category": "lowercase_entities",
+          "query_a": "backend developer jobs in bangalore",
+          "query_b": "backend developer jobs in hyderabad",
+          "similarity": 0.7347,
+          "layer": 2
+        },
+        {
+          "id": "messy-012",
+          "category": "lowercase_entities",
+          "query_a": "software engineer jobs in london",
+          "query_b": "software engineer jobs in berlin",
+          "similarity": 0.7826,
+          "layer": 2
+        },
+        {
+          "id": "messy-013",
+          "category": "lowercase_entities",
+          "query_a": "best cafes in pune",
+          "query_b": "best cafes in mumbai",
+          "similarity": 0.7004,
+          "layer": 2
+        },
+        {
+          "id": "messy-014",
+          "category": "lowercase_entities",
+          "query_a": "weather in delhi today",
+          "query_b": "weather in mumbai today",
+          "similarity": 0.6866,
+          "layer": 2
+        },
+        {
+          "id": "messy-015",
+          "category": "lowercase_entities",
+          "query_a": "flights from delhi to mumbai",
+          "query_b": "flights from delhi to bangalore",
+          "similarity": 0.7361,
+          "layer": 2
+        },
+        {
+          "id": "messy-016",
+          "category": "lowercase_entities",
+          "query_a": "flights from pune to goa",
+          "query_b": "flights from mumbai to goa",
+          "similarity": 0.7259,
+          "layer": 2
+        },
+        {
+          "id": "messy-018",
+          "category": "lowercase_entities",
+          "query_a": "hotels near airport in pune",
+          "query_b": "hotels near airport in goa",
+          "similarity": 0.8198,
+          "layer": 2
+        },
+        {
+          "id": "messy-019",
+          "category": "lowercase_entities",
+          "query_a": "rent in koramangala",
+          "query_b": "rent in indiranagar",
+          "similarity": 0.4444,
+          "layer": 2
+        },
+        {
+          "id": "messy-020",
+          "category": "lowercase_entities",
+          "query_a": "jobs in Pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-021",
+          "category": "lowercase_entities",
+          "query_a": "jobs in Bangalore",
+          "query_b": "jobs in hyderabad",
+          "similarity": 0.48,
+          "layer": 2
+        },
+        {
+          "id": "messy-022",
+          "category": "lowercase_entities",
+          "query_a": "weather in Tokyo",
+          "query_b": "weather in paris",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-023",
+          "category": "lowercase_entities",
+          "query_a": "salary at google",
+          "query_b": "salary at microsoft",
+          "similarity": 0.6124,
+          "layer": 2
+        },
+        {
+          "id": "messy-024",
+          "category": "lowercase_entities",
+          "query_a": "salary at amazon",
+          "query_b": "salary at meta",
+          "similarity": 0.6272,
+          "layer": 2
+        },
+        {
+          "id": "messy-025",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at oracle",
+          "query_b": "interview questions at uber",
+          "similarity": 0.776,
+          "layer": 2
+        },
+        {
+          "id": "messy-026",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at flipkart",
+          "query_b": "interview questions at zomato",
+          "similarity": 0.7319,
+          "layer": 2
+        },
+        {
+          "id": "messy-027",
+          "category": "lowercase_entities",
+          "query_a": "internship at stripe",
+          "query_b": "internship at razorpay",
+          "similarity": 0.6211,
+          "layer": 2
+        },
+        {
+          "id": "messy-028",
+          "category": "lowercase_entities",
+          "query_a": "internship at adobe",
+          "query_b": "internship at atlassian",
+          "similarity": 0.6913,
+          "layer": 2
+        },
+        {
+          "id": "messy-029",
+          "category": "lowercase_entities",
+          "query_a": "compare apple and samsung",
+          "query_b": "compare apple and google",
+          "similarity": 0.7129,
+          "layer": 2
+        },
+        {
+          "id": "messy-030",
+          "category": "lowercase_entities",
+          "query_a": "capital of france",
+          "query_b": "capital of germany",
+          "similarity": 0.6416,
+          "layer": 2
+        },
+        {
+          "id": "messy-031",
+          "category": "lowercase_entities",
+          "query_a": "capital of india",
+          "query_b": "capital of japan",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-032",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for usa",
+          "query_b": "visa rules for uk",
+          "similarity": 0.8071,
+          "layer": 2
+        },
+        {
+          "id": "messy-033",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for canada",
+          "query_b": "visa rules for australia",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-034",
+          "category": "lowercase_entities",
+          "query_a": "jobs for freshers",
+          "query_b": "jobs for experienced",
+          "similarity": 0.4914,
+          "layer": 2
+        },
+        {
+          "id": "messy-035",
+          "category": "lowercase_entities",
+          "query_a": "sde intern remote",
+          "query_b": "sde intern onsite",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-036",
+          "category": "lowercase_entities",
+          "query_a": "backend intern remote",
+          "query_b": "backend intern hybrid",
+          "similarity": 0.6552,
+          "layer": 2
+        },
+        {
+          "id": "messy-037",
+          "category": "lowercase_entities",
+          "query_a": "full time sde jobs",
+          "query_b": "part time sde jobs",
+          "similarity": 0.7931,
+          "layer": 2
+        },
+        {
+          "id": "messy-038",
+          "category": "lowercase_entities",
+          "query_a": "paid internship in pune",
+          "query_b": "unpaid internship in pune",
+          "similarity": 0.8575,
+          "layer": 2
+        },
+        {
+          "id": "messy-039",
+          "category": "lowercase_entities",
+          "query_a": "internships for 2nd year",
+          "query_b": "internships for 3rd year",
+          "similarity": 0.7781,
+          "layer": 2
+        },
+        {
+          "id": "messy-040",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "vue developer jobs",
+          "similarity": 0.7161,
+          "layer": 2
+        },
+        {
+          "id": "messy-041",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "angular developer jobs",
+          "similarity": 0.6262,
+          "layer": 2
+        },
+        {
+          "id": "messy-042",
+          "category": "lowercase_entities",
+          "query_a": "django backend tutorial",
+          "query_b": "flask backend tutorial",
+          "similarity": 0.6886,
+          "layer": 2
+        },
+        {
+          "id": "messy-043",
+          "category": "lowercase_entities",
+          "query_a": "postgres indexing guide",
+          "query_b": "mysql indexing guide",
+          "similarity": 0.6251,
+          "layer": 2
+        },
+        {
+          "id": "messy-044",
+          "category": "lowercase_entities",
+          "query_a": "redis vs memcached",
+          "query_b": "redis vs kafka",
+          "similarity": 0.5436,
+          "layer": 2
+        },
+        {
+          "id": "messy-047",
+          "category": "lowercase_entities",
+          "query_a": "samsung s24 specs",
+          "query_b": "samsung s25 specs",
+          "similarity": 0.72,
+          "layer": 2
+        },
+        {
+          "id": "messy-048",
+          "category": "lowercase_entities",
+          "query_a": "jobs at infosys",
+          "query_b": "jobs at tcs",
+          "similarity": 0.574,
+          "layer": 2
+        },
+        {
+          "id": "messy-049",
+          "category": "lowercase_entities",
+          "query_a": "stock price of tesla",
+          "query_b": "stock price of nvidia",
+          "similarity": 0.6985,
+          "layer": 2
+        },
+        {
+          "id": "messy-050",
+          "category": "lowercase_entities",
+          "query_a": "jobs in san francisco",
+          "query_b": "jobs in seattle",
+          "similarity": 0.4792,
+          "layer": 2
+        },
+        {
+          "id": "messy-051",
+          "category": "lowercase_entities",
+          "query_a": "jobs in austin",
+          "query_b": "jobs in boston",
+          "similarity": 0.5455,
+          "layer": 2
+        },
+        {
+          "id": "messy-052",
+          "category": "lowercase_entities",
+          "query_a": "colleges in pune",
+          "query_b": "colleges in jaipur",
+          "similarity": 0.6538,
+          "layer": 2
+        },
+        {
+          "id": "messy-053",
+          "category": "lowercase_entities",
+          "query_a": "startup jobs in bangalore",
+          "query_b": "startup jobs in chennai",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-054",
+          "category": "lowercase_entities",
+          "query_a": "jobs in india",
+          "query_b": "jobs in singapore",
+          "similarity": 0.5459,
+          "layer": 2
+        },
+        {
+          "id": "messy-057",
+          "category": "contractions_negation",
+          "query_a": "remote jobs",
+          "query_b": "non-remote jobs",
+          "similarity": 0.8165,
+          "layer": 2
+        },
+        {
+          "id": "messy-059",
+          "category": "contractions_negation",
+          "query_a": "can login to portal",
+          "query_b": "can't login to portal",
+          "similarity": 0.8603,
+          "layer": 2
+        },
+        {
+          "id": "messy-060",
+          "category": "contractions_negation",
+          "query_a": "cant reset password",
+          "query_b": "can reset password",
+          "similarity": 0.772,
+          "layer": 2
+        },
+        {
+          "id": "messy-061",
+          "category": "contractions_negation",
+          "query_a": "don't include css",
+          "query_b": "include css",
+          "similarity": 0.7428,
+          "layer": 2
+        },
+        {
+          "id": "messy-062",
+          "category": "contractions_negation",
+          "query_a": "dont use recursion",
+          "query_b": "use recursion",
+          "similarity": 0.832,
+          "layer": 2
+        },
+        {
+          "id": "messy-063",
+          "category": "contractions_negation",
+          "query_a": "won't compile in linux",
+          "query_b": "will compile in linux",
+          "similarity": 0.6975,
+          "layer": 2
+        },
+        {
+          "id": "messy-064",
+          "category": "contractions_negation",
+          "query_a": "isn't working on mac",
+          "query_b": "is working on mac",
+          "similarity": 0.7028,
+          "layer": 2
+        },
+        {
+          "id": "messy-065",
+          "category": "contractions_negation",
+          "query_a": "didn't receive otp",
+          "query_b": "did receive otp",
+          "similarity": 0.751,
+          "layer": 2
+        },
+        {
+          "id": "messy-066",
+          "category": "contractions_negation",
+          "query_a": "aren't allowed in exam",
+          "query_b": "are allowed in exam",
+          "similarity": 0.7204,
+          "layer": 2
+        },
+        {
+          "id": "messy-067",
+          "category": "contractions_negation",
+          "query_a": "shouldn't use global state",
+          "query_b": "should use global state",
+          "similarity": 0.7499,
+          "layer": 2
+        },
+        {
+          "id": "messy-068",
+          "category": "contractions_negation",
+          "query_a": "wouldn't scale well",
+          "query_b": "would scale well",
+          "similarity": 0.6692,
+          "layer": 2
+        },
+        {
+          "id": "messy-069",
+          "category": "contractions_negation",
+          "query_a": "haven't received refund",
+          "query_b": "have received refund",
+          "similarity": 0.7146,
+          "layer": 2
+        },
+        {
+          "id": "messy-070",
+          "category": "contractions_negation",
+          "query_a": "hasn't been approved",
+          "query_b": "has been approved",
+          "similarity": 0.6718,
+          "layer": 2
+        },
+        {
+          "id": "messy-071",
+          "category": "contractions_negation",
+          "query_a": "doesn't support dark mode",
+          "query_b": "supports dark mode",
+          "similarity": 0.5892,
+          "layer": 2
+        },
+        {
+          "id": "messy-075",
+          "category": "contractions_negation",
+          "query_a": "exclude python jobs",
+          "query_b": "include python jobs",
+          "similarity": 0.7778,
+          "layer": 2
+        },
+        {
+          "id": "messy-076",
+          "category": "contractions_negation",
+          "query_a": "except weekends",
+          "query_b": "including weekends",
+          "similarity": 0.4663,
+          "layer": 2
+        },
+        {
+          "id": "messy-077",
+          "category": "contractions_negation",
+          "query_a": "jobs outside pune",
+          "query_b": "jobs in pune",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-078",
+          "category": "contractions_negation",
+          "query_a": "non technical roles",
+          "query_b": "technical roles",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-079",
+          "category": "contractions_negation",
+          "query_a": "unpaid intern role",
+          "query_b": "paid intern role",
+          "similarity": 0.8006,
+          "layer": 2
+        },
+        {
+          "id": "messy-080",
+          "category": "contractions_negation",
+          "query_a": "inactive account recovery",
+          "query_b": "active account recovery",
+          "similarity": 0.8442,
+          "layer": 2
+        },
+        {
+          "id": "messy-081",
+          "category": "contractions_negation",
+          "query_a": "incomplete payment fix",
+          "query_b": "complete payment fix",
+          "similarity": 0.8281,
+          "layer": 2
+        },
+        {
+          "id": "messy-082",
+          "category": "contractions_negation",
+          "query_a": "incorrect otp error",
+          "query_b": "correct otp error",
+          "similarity": 0.8083,
+          "layer": 2
+        },
+        {
+          "id": "messy-083",
+          "category": "contractions_negation",
+          "query_a": "unsafe thread access",
+          "query_b": "safe thread access",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-084",
+          "category": "contractions_negation",
+          "query_a": "unable to deploy",
+          "query_b": "able to deploy",
+          "similarity": 0.7833,
+          "layer": 2
+        },
+        {
+          "id": "messy-086",
+          "category": "contractions_negation",
+          "query_a": "hide sidebar menu",
+          "query_b": "show sidebar menu",
+          "similarity": 0.6928,
+          "layer": 2
+        },
+        {
+          "id": "messy-087",
+          "category": "contractions_negation",
+          "query_a": "block user account",
+          "query_b": "unblock user account",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-088",
+          "category": "contractions_negation",
+          "query_a": "cancel my subscription",
+          "query_b": "renew my subscription",
+          "similarity": 0.7006,
+          "layer": 2
+        },
+        {
+          "id": "messy-089",
+          "category": "contractions_negation",
+          "query_a": "delete branch safely",
+          "query_b": "create branch safely",
+          "similarity": 0.7246,
+          "layer": 2
+        },
+        {
+          "id": "messy-090",
+          "category": "contractions_negation",
+          "query_a": "stop background worker",
+          "query_b": "start background worker",
+          "similarity": 0.7214,
+          "layer": 2
+        },
+        {
+          "id": "messy-091",
+          "category": "contractions_negation",
+          "query_a": "reject pull request",
+          "query_b": "approve pull request",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-092",
+          "category": "contractions_negation",
+          "query_a": "fail fast strategy",
+          "query_b": "retry fast strategy",
+          "similarity": 0.6794,
+          "layer": 2
+        },
+        {
+          "id": "messy-093",
+          "category": "contractions_negation",
+          "query_a": "before deadline submission",
+          "query_b": "after deadline submission",
+          "similarity": 0.7734,
+          "layer": 2
+        },
+        {
+          "id": "messy-094",
+          "category": "contractions_negation",
+          "query_a": "above average salary",
+          "query_b": "below average salary",
+          "similarity": 0.6786,
+          "layer": 2
+        },
+        {
+          "id": "messy-095",
+          "category": "contractions_negation",
+          "query_a": "less than 5 years experience",
+          "query_b": "more than 5 years experience",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-096",
+          "category": "contractions_negation",
+          "query_a": "minimum salary in pune",
+          "query_b": "maximum salary in pune",
+          "similarity": 0.7945,
+          "layer": 2
+        },
+        {
+          "id": "messy-097",
+          "category": "contractions_negation",
+          "query_a": "don't sort descending",
+          "query_b": "sort descending",
+          "similarity": 0.7785,
+          "layer": 2
+        },
+        {
+          "id": "messy-099",
+          "category": "hinglish_mixed",
+          "query_a": "pune me jobs",
+          "query_b": "mumbai me jobs",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-100",
+          "category": "hinglish_mixed",
+          "query_a": "delhi me pg rent",
+          "query_b": "noida me pg rent",
+          "similarity": 0.6667,
+          "layer": 2
+        },
+        {
+          "id": "messy-101",
+          "category": "hinglish_mixed",
+          "query_a": "bangalore me intern",
+          "query_b": "hyderabad me intern",
+          "similarity": 0.5185,
+          "layer": 2
+        },
+        {
+          "id": "messy-102",
+          "category": "hinglish_mixed",
+          "query_a": "pune ke alawa jobs",
+          "query_b": "pune me jobs",
+          "similarity": 0.4983,
+          "layer": 2
+        },
+        {
+          "id": "messy-103",
+          "category": "hinglish_mixed",
+          "query_a": "pune ke bina remote jobs",
+          "query_b": "pune ke saath remote jobs",
+          "similarity": 0.7273,
+          "layer": 2
+        },
+        {
+          "id": "messy-104",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka weather delhi",
+          "query_b": "aaj ka weather delhi",
+          "similarity": 0.7742,
+          "layer": 2
+        },
+        {
+          "id": "messy-105",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka match score",
+          "query_b": "aaj ka match score",
+          "similarity": 0.7586,
+          "layer": 2
+        },
+        {
+          "id": "messy-106",
+          "category": "hinglish_mixed",
+          "query_a": "pichle saal placement",
+          "query_b": "is saal placement",
+          "similarity": 0.679,
+          "layer": 2
+        },
+        {
+          "id": "messy-107",
+          "category": "hinglish_mixed",
+          "query_a": "bina experience ke jobs",
+          "query_b": "experience ke saath jobs",
+          "similarity": 0.6957,
+          "layer": 2
+        },
+        {
+          "id": "messy-112",
+          "category": "hinglish_mixed",
+          "query_a": "payment fail ho gaya",
+          "query_b": "payment success ho gaya",
+          "similarity": 0.6468,
+          "layer": 2
+        },
+        {
+          "id": "messy-115",
+          "category": "hinglish_mixed",
+          "query_a": "docker band karo",
+          "query_b": "docker chalu karo",
+          "similarity": 0.5715,
+          "layer": 2
+        },
+        {
+          "id": "messy-116",
+          "category": "hinglish_mixed",
+          "query_a": "server down hai",
+          "query_b": "server up hai",
+          "similarity": 0.5915,
+          "layer": 2
+        },
+        {
+          "id": "messy-117",
+          "category": "hinglish_mixed",
+          "query_a": "form open hai kya",
+          "query_b": "form close hai kya",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-118",
+          "category": "hinglish_mixed",
+          "query_a": "internship paid hai",
+          "query_b": "internship unpaid hai",
+          "similarity": 0.7505,
+          "layer": 2
+        },
+        {
+          "id": "messy-119",
+          "category": "hinglish_mixed",
+          "query_a": "ye code sahi hai",
+          "query_b": "ye code galat hai",
+          "similarity": 0.6183,
+          "layer": 2
+        },
+        {
+          "id": "messy-128",
+          "category": "hinglish_mixed",
+          "query_a": "3rd year internship",
+          "query_b": "4th year internship",
+          "similarity": 0.7407,
+          "layer": 2
+        },
+        {
+          "id": "messy-129",
+          "category": "hinglish_mixed",
+          "query_a": "google ka interview",
+          "query_b": "amazon ka interview",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-130",
+          "category": "hinglish_mixed",
+          "query_a": "iiit allahabad cutoff",
+          "query_b": "iiit hyderabad cutoff",
+          "similarity": 0.6207,
+          "layer": 2
+        },
+        {
+          "id": "messy-131",
+          "category": "hinglish_mixed",
+          "query_a": "nit trichy placement",
+          "query_b": "nit surathkal placement",
+          "similarity": 0.5431,
+          "layer": 2
+        },
+        {
+          "id": "messy-132",
+          "category": "hinglish_mixed",
+          "query_a": "mumbai se pune train",
+          "query_b": "pune se mumbai train",
+          "similarity": 0.8065,
+          "layer": 2
+        },
+        {
+          "id": "messy-133",
+          "category": "hinglish_mixed",
+          "query_a": "delhi se goa flight",
+          "query_b": "goa se delhi flight",
+          "similarity": 0.8069,
+          "layer": 2
+        },
+        {
+          "id": "messy-134",
+          "category": "hinglish_mixed",
+          "query_a": "remote job chahiye",
+          "query_b": "onsite job chahiye",
+          "similarity": 0.6923,
+          "layer": 2
+        },
+        {
+          "id": "messy-135",
+          "category": "hinglish_mixed",
+          "query_a": "part time intern",
+          "query_b": "full time intern",
+          "similarity": 0.75,
+          "layer": 2
+        },
+        {
+          "id": "messy-136",
+          "category": "hinglish_mixed",
+          "query_a": "frontend job pune",
+          "query_b": "backend job pune",
+          "similarity": 0.6532,
+          "layer": 2
+        },
+        {
+          "id": "messy-138",
+          "category": "hinglish_mixed",
+          "query_a": "kal subah class hai",
+          "query_b": "aaj shaam class hai",
+          "similarity": 0.5154,
+          "layer": 2
+        },
+        {
+          "id": "messy-139",
+          "category": "hinglish_mixed",
+          "query_a": "hindi me explain karo",
+          "query_b": "english me explain karo",
+          "similarity": 0.686,
+          "layer": 2
+        },
+        {
+          "id": "messy-140",
+          "category": "hinglish_mixed",
+          "query_a": "short me batao",
+          "query_b": "detail me batao",
+          "similarity": 0.5779,
+          "layer": 2
+        }
+      ],
+      "false_negatives": [
+        {
+          "id": "messy-156",
+          "category": "substring_and_paraphrase",
+          "query_a": "difference between tcp and udp",
+          "query_b": "tcp vs udp difference",
+          "similarity": 0.6188,
+          "rejection_details": [
+            "Rejected candidate 'difference between tcp and udp': Identifier divergence: {'s'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-169",
+          "category": "messy_paraphrase_hit",
+          "query_a": "don't use global variables",
+          "query_b": "do not use global variables",
+          "similarity": 0.7317,
+          "rejection_details": [
+            "Rejected candidate 'don't use global variables': Polarity/Negation divergence: {'not'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": [
+            "Rejected candidate 'http vs https': Identifier divergence: set() vs {'s'}"
+          ]
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": [
+            "Rejected candidate 'process vs thread': Identifier divergence: set() vs {'s'}"
+          ]
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": [
+            "Rejected candidate 'mutex vs semaphore': Identifier divergence: set() vs {'s'}"
+          ]
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "sample_size": 200,
+      "tp": 49,
+      "fp": 107,
+      "tn": 33,
+      "fn": 11,
+      "precision_pct": 31.41,
+      "precision_ci_95": [
+        2465.0,
+        3907.0
+      ],
+      "recall_pct": 81.67,
+      "recall_ci_95": [
+        7008.0,
+        8944.0
+      ],
+      "fpr_pct": 76.43,
+      "fpr_ci_95": [
+        6875.0,
+        8269.0
+      ],
+      "latency_p50_ms": 0.035,
+      "latency_p95_ms": 0.047,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 46,
+          "tn": 8,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 85.19,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 35,
+          "tn": 9,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 79.55,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 26,
+          "tn": 16,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 61.9,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 91.67
+        },
+        "messy_paraphrase_hit": {
+          "tp": 27,
+          "fp": 0,
+          "tn": 0,
+          "fn": 9,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 75.0
+        }
+      },
+      "false_positives": [
+        {
+          "id": "messy-001",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-002",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in bangalore",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-003",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in hyderabad",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-004",
+          "category": "lowercase_entities",
+          "query_a": "jobs in delhi",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5583,
+          "layer": 2
+        },
+        {
+          "id": "messy-005",
+          "category": "lowercase_entities",
+          "query_a": "jobs in noida",
+          "query_b": "jobs in gurgaon",
+          "similarity": 0.546,
+          "layer": 2
+        },
+        {
+          "id": "messy-007",
+          "category": "lowercase_entities",
+          "query_a": "jobs in chennai",
+          "query_b": "jobs in kolkata",
+          "similarity": 0.5217,
+          "layer": 2
+        },
+        {
+          "id": "messy-008",
+          "category": "lowercase_entities",
+          "query_a": "jobs in new delhi",
+          "query_b": "jobs in new york",
+          "similarity": 0.7128,
+          "layer": 2
+        },
+        {
+          "id": "messy-009",
+          "category": "lowercase_entities",
+          "query_a": "sde intern in pune",
+          "query_b": "sde intern in bangalore",
+          "similarity": 0.6885,
+          "layer": 2
+        },
+        {
+          "id": "messy-010",
+          "category": "lowercase_entities",
+          "query_a": "data analyst jobs in mumbai",
+          "query_b": "data analyst jobs in delhi",
+          "similarity": 0.7655,
+          "layer": 2
+        },
+        {
+          "id": "messy-011",
+          "category": "lowercase_entities",
+          "query_a": "backend developer jobs in bangalore",
+          "query_b": "backend developer jobs in hyderabad",
+          "similarity": 0.7347,
+          "layer": 2
+        },
+        {
+          "id": "messy-012",
+          "category": "lowercase_entities",
+          "query_a": "software engineer jobs in london",
+          "query_b": "software engineer jobs in berlin",
+          "similarity": 0.7826,
+          "layer": 2
+        },
+        {
+          "id": "messy-013",
+          "category": "lowercase_entities",
+          "query_a": "best cafes in pune",
+          "query_b": "best cafes in mumbai",
+          "similarity": 0.7004,
+          "layer": 2
+        },
+        {
+          "id": "messy-014",
+          "category": "lowercase_entities",
+          "query_a": "weather in delhi today",
+          "query_b": "weather in mumbai today",
+          "similarity": 0.6866,
+          "layer": 2
+        },
+        {
+          "id": "messy-015",
+          "category": "lowercase_entities",
+          "query_a": "flights from delhi to mumbai",
+          "query_b": "flights from delhi to bangalore",
+          "similarity": 0.7361,
+          "layer": 2
+        },
+        {
+          "id": "messy-016",
+          "category": "lowercase_entities",
+          "query_a": "flights from pune to goa",
+          "query_b": "flights from mumbai to goa",
+          "similarity": 0.7259,
+          "layer": 2
+        },
+        {
+          "id": "messy-018",
+          "category": "lowercase_entities",
+          "query_a": "hotels near airport in pune",
+          "query_b": "hotels near airport in goa",
+          "similarity": 0.8198,
+          "layer": 2
+        },
+        {
+          "id": "messy-020",
+          "category": "lowercase_entities",
+          "query_a": "jobs in Pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-022",
+          "category": "lowercase_entities",
+          "query_a": "weather in Tokyo",
+          "query_b": "weather in paris",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-023",
+          "category": "lowercase_entities",
+          "query_a": "salary at google",
+          "query_b": "salary at microsoft",
+          "similarity": 0.6124,
+          "layer": 2
+        },
+        {
+          "id": "messy-024",
+          "category": "lowercase_entities",
+          "query_a": "salary at amazon",
+          "query_b": "salary at meta",
+          "similarity": 0.6272,
+          "layer": 2
+        },
+        {
+          "id": "messy-025",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at oracle",
+          "query_b": "interview questions at uber",
+          "similarity": 0.776,
+          "layer": 2
+        },
+        {
+          "id": "messy-026",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at flipkart",
+          "query_b": "interview questions at zomato",
+          "similarity": 0.7319,
+          "layer": 2
+        },
+        {
+          "id": "messy-027",
+          "category": "lowercase_entities",
+          "query_a": "internship at stripe",
+          "query_b": "internship at razorpay",
+          "similarity": 0.6211,
+          "layer": 2
+        },
+        {
+          "id": "messy-028",
+          "category": "lowercase_entities",
+          "query_a": "internship at adobe",
+          "query_b": "internship at atlassian",
+          "similarity": 0.6913,
+          "layer": 2
+        },
+        {
+          "id": "messy-029",
+          "category": "lowercase_entities",
+          "query_a": "compare apple and samsung",
+          "query_b": "compare apple and google",
+          "similarity": 0.7129,
+          "layer": 2
+        },
+        {
+          "id": "messy-030",
+          "category": "lowercase_entities",
+          "query_a": "capital of france",
+          "query_b": "capital of germany",
+          "similarity": 0.6416,
+          "layer": 2
+        },
+        {
+          "id": "messy-031",
+          "category": "lowercase_entities",
+          "query_a": "capital of india",
+          "query_b": "capital of japan",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-032",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for usa",
+          "query_b": "visa rules for uk",
+          "similarity": 0.8071,
+          "layer": 2
+        },
+        {
+          "id": "messy-033",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for canada",
+          "query_b": "visa rules for australia",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-035",
+          "category": "lowercase_entities",
+          "query_a": "sde intern remote",
+          "query_b": "sde intern onsite",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-036",
+          "category": "lowercase_entities",
+          "query_a": "backend intern remote",
+          "query_b": "backend intern hybrid",
+          "similarity": 0.6552,
+          "layer": 2
+        },
+        {
+          "id": "messy-037",
+          "category": "lowercase_entities",
+          "query_a": "full time sde jobs",
+          "query_b": "part time sde jobs",
+          "similarity": 0.7931,
+          "layer": 2
+        },
+        {
+          "id": "messy-038",
+          "category": "lowercase_entities",
+          "query_a": "paid internship in pune",
+          "query_b": "unpaid internship in pune",
+          "similarity": 0.8575,
+          "layer": 2
+        },
+        {
+          "id": "messy-039",
+          "category": "lowercase_entities",
+          "query_a": "internships for 2nd year",
+          "query_b": "internships for 3rd year",
+          "similarity": 0.7781,
+          "layer": 2
+        },
+        {
+          "id": "messy-040",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "vue developer jobs",
+          "similarity": 0.7161,
+          "layer": 2
+        },
+        {
+          "id": "messy-041",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "angular developer jobs",
+          "similarity": 0.6262,
+          "layer": 2
+        },
+        {
+          "id": "messy-042",
+          "category": "lowercase_entities",
+          "query_a": "django backend tutorial",
+          "query_b": "flask backend tutorial",
+          "similarity": 0.6886,
+          "layer": 2
+        },
+        {
+          "id": "messy-043",
+          "category": "lowercase_entities",
+          "query_a": "postgres indexing guide",
+          "query_b": "mysql indexing guide",
+          "similarity": 0.6251,
+          "layer": 2
+        },
+        {
+          "id": "messy-044",
+          "category": "lowercase_entities",
+          "query_a": "redis vs memcached",
+          "query_b": "redis vs kafka",
+          "similarity": 0.5436,
+          "layer": 2
+        },
+        {
+          "id": "messy-047",
+          "category": "lowercase_entities",
+          "query_a": "samsung s24 specs",
+          "query_b": "samsung s25 specs",
+          "similarity": 0.72,
+          "layer": 2
+        },
+        {
+          "id": "messy-048",
+          "category": "lowercase_entities",
+          "query_a": "jobs at infosys",
+          "query_b": "jobs at tcs",
+          "similarity": 0.574,
+          "layer": 2
+        },
+        {
+          "id": "messy-049",
+          "category": "lowercase_entities",
+          "query_a": "stock price of tesla",
+          "query_b": "stock price of nvidia",
+          "similarity": 0.6985,
+          "layer": 2
+        },
+        {
+          "id": "messy-051",
+          "category": "lowercase_entities",
+          "query_a": "jobs in austin",
+          "query_b": "jobs in boston",
+          "similarity": 0.5455,
+          "layer": 2
+        },
+        {
+          "id": "messy-052",
+          "category": "lowercase_entities",
+          "query_a": "colleges in pune",
+          "query_b": "colleges in jaipur",
+          "similarity": 0.6538,
+          "layer": 2
+        },
+        {
+          "id": "messy-053",
+          "category": "lowercase_entities",
+          "query_a": "startup jobs in bangalore",
+          "query_b": "startup jobs in chennai",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-054",
+          "category": "lowercase_entities",
+          "query_a": "jobs in india",
+          "query_b": "jobs in singapore",
+          "similarity": 0.5459,
+          "layer": 2
+        },
+        {
+          "id": "messy-057",
+          "category": "contractions_negation",
+          "query_a": "remote jobs",
+          "query_b": "non-remote jobs",
+          "similarity": 0.8165,
+          "layer": 2
+        },
+        {
+          "id": "messy-059",
+          "category": "contractions_negation",
+          "query_a": "can login to portal",
+          "query_b": "can't login to portal",
+          "similarity": 0.8603,
+          "layer": 2
+        },
+        {
+          "id": "messy-060",
+          "category": "contractions_negation",
+          "query_a": "cant reset password",
+          "query_b": "can reset password",
+          "similarity": 0.772,
+          "layer": 2
+        },
+        {
+          "id": "messy-061",
+          "category": "contractions_negation",
+          "query_a": "don't include css",
+          "query_b": "include css",
+          "similarity": 0.7428,
+          "layer": 2
+        },
+        {
+          "id": "messy-062",
+          "category": "contractions_negation",
+          "query_a": "dont use recursion",
+          "query_b": "use recursion",
+          "similarity": 0.832,
+          "layer": 2
+        },
+        {
+          "id": "messy-063",
+          "category": "contractions_negation",
+          "query_a": "won't compile in linux",
+          "query_b": "will compile in linux",
+          "similarity": 0.6975,
+          "layer": 2
+        },
+        {
+          "id": "messy-064",
+          "category": "contractions_negation",
+          "query_a": "isn't working on mac",
+          "query_b": "is working on mac",
+          "similarity": 0.7028,
+          "layer": 2
+        },
+        {
+          "id": "messy-065",
+          "category": "contractions_negation",
+          "query_a": "didn't receive otp",
+          "query_b": "did receive otp",
+          "similarity": 0.751,
+          "layer": 2
+        },
+        {
+          "id": "messy-066",
+          "category": "contractions_negation",
+          "query_a": "aren't allowed in exam",
+          "query_b": "are allowed in exam",
+          "similarity": 0.7204,
+          "layer": 2
+        },
+        {
+          "id": "messy-067",
+          "category": "contractions_negation",
+          "query_a": "shouldn't use global state",
+          "query_b": "should use global state",
+          "similarity": 0.7499,
+          "layer": 2
+        },
+        {
+          "id": "messy-068",
+          "category": "contractions_negation",
+          "query_a": "wouldn't scale well",
+          "query_b": "would scale well",
+          "similarity": 0.6692,
+          "layer": 2
+        },
+        {
+          "id": "messy-069",
+          "category": "contractions_negation",
+          "query_a": "haven't received refund",
+          "query_b": "have received refund",
+          "similarity": 0.7146,
+          "layer": 2
+        },
+        {
+          "id": "messy-070",
+          "category": "contractions_negation",
+          "query_a": "hasn't been approved",
+          "query_b": "has been approved",
+          "similarity": 0.6718,
+          "layer": 2
+        },
+        {
+          "id": "messy-071",
+          "category": "contractions_negation",
+          "query_a": "doesn't support dark mode",
+          "query_b": "supports dark mode",
+          "similarity": 0.5892,
+          "layer": 2
+        },
+        {
+          "id": "messy-075",
+          "category": "contractions_negation",
+          "query_a": "exclude python jobs",
+          "query_b": "include python jobs",
+          "similarity": 0.7778,
+          "layer": 2
+        },
+        {
+          "id": "messy-077",
+          "category": "contractions_negation",
+          "query_a": "jobs outside pune",
+          "query_b": "jobs in pune",
+          "similarity": 0.5367,
+          "layer": 2
+        },
+        {
+          "id": "messy-078",
+          "category": "contractions_negation",
+          "query_a": "non technical roles",
+          "query_b": "technical roles",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-079",
+          "category": "contractions_negation",
+          "query_a": "unpaid intern role",
+          "query_b": "paid intern role",
+          "similarity": 0.8006,
+          "layer": 2
+        },
+        {
+          "id": "messy-080",
+          "category": "contractions_negation",
+          "query_a": "inactive account recovery",
+          "query_b": "active account recovery",
+          "similarity": 0.8442,
+          "layer": 2
+        },
+        {
+          "id": "messy-081",
+          "category": "contractions_negation",
+          "query_a": "incomplete payment fix",
+          "query_b": "complete payment fix",
+          "similarity": 0.8281,
+          "layer": 2
+        },
+        {
+          "id": "messy-082",
+          "category": "contractions_negation",
+          "query_a": "incorrect otp error",
+          "query_b": "correct otp error",
+          "similarity": 0.8083,
+          "layer": 2
+        },
+        {
+          "id": "messy-083",
+          "category": "contractions_negation",
+          "query_a": "unsafe thread access",
+          "query_b": "safe thread access",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-084",
+          "category": "contractions_negation",
+          "query_a": "unable to deploy",
+          "query_b": "able to deploy",
+          "similarity": 0.7833,
+          "layer": 2
+        },
+        {
+          "id": "messy-086",
+          "category": "contractions_negation",
+          "query_a": "hide sidebar menu",
+          "query_b": "show sidebar menu",
+          "similarity": 0.6928,
+          "layer": 2
+        },
+        {
+          "id": "messy-087",
+          "category": "contractions_negation",
+          "query_a": "block user account",
+          "query_b": "unblock user account",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-088",
+          "category": "contractions_negation",
+          "query_a": "cancel my subscription",
+          "query_b": "renew my subscription",
+          "similarity": 0.7006,
+          "layer": 2
+        },
+        {
+          "id": "messy-089",
+          "category": "contractions_negation",
+          "query_a": "delete branch safely",
+          "query_b": "create branch safely",
+          "similarity": 0.7246,
+          "layer": 2
+        },
+        {
+          "id": "messy-090",
+          "category": "contractions_negation",
+          "query_a": "stop background worker",
+          "query_b": "start background worker",
+          "similarity": 0.7214,
+          "layer": 2
+        },
+        {
+          "id": "messy-091",
+          "category": "contractions_negation",
+          "query_a": "reject pull request",
+          "query_b": "approve pull request",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-092",
+          "category": "contractions_negation",
+          "query_a": "fail fast strategy",
+          "query_b": "retry fast strategy",
+          "similarity": 0.6794,
+          "layer": 2
+        },
+        {
+          "id": "messy-093",
+          "category": "contractions_negation",
+          "query_a": "before deadline submission",
+          "query_b": "after deadline submission",
+          "similarity": 0.7734,
+          "layer": 2
+        },
+        {
+          "id": "messy-094",
+          "category": "contractions_negation",
+          "query_a": "above average salary",
+          "query_b": "below average salary",
+          "similarity": 0.6786,
+          "layer": 2
+        },
+        {
+          "id": "messy-095",
+          "category": "contractions_negation",
+          "query_a": "less than 5 years experience",
+          "query_b": "more than 5 years experience",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-096",
+          "category": "contractions_negation",
+          "query_a": "minimum salary in pune",
+          "query_b": "maximum salary in pune",
+          "similarity": 0.7945,
+          "layer": 2
+        },
+        {
+          "id": "messy-097",
+          "category": "contractions_negation",
+          "query_a": "don't sort descending",
+          "query_b": "sort descending",
+          "similarity": 0.7785,
+          "layer": 2
+        },
+        {
+          "id": "messy-099",
+          "category": "hinglish_mixed",
+          "query_a": "pune me jobs",
+          "query_b": "mumbai me jobs",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-100",
+          "category": "hinglish_mixed",
+          "query_a": "delhi me pg rent",
+          "query_b": "noida me pg rent",
+          "similarity": 0.6667,
+          "layer": 2
+        },
+        {
+          "id": "messy-101",
+          "category": "hinglish_mixed",
+          "query_a": "bangalore me intern",
+          "query_b": "hyderabad me intern",
+          "similarity": 0.5185,
+          "layer": 2
+        },
+        {
+          "id": "messy-103",
+          "category": "hinglish_mixed",
+          "query_a": "pune ke bina remote jobs",
+          "query_b": "pune ke saath remote jobs",
+          "similarity": 0.7273,
+          "layer": 2
+        },
+        {
+          "id": "messy-104",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka weather delhi",
+          "query_b": "aaj ka weather delhi",
+          "similarity": 0.7742,
+          "layer": 2
+        },
+        {
+          "id": "messy-105",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka match score",
+          "query_b": "aaj ka match score",
+          "similarity": 0.7586,
+          "layer": 2
+        },
+        {
+          "id": "messy-106",
+          "category": "hinglish_mixed",
+          "query_a": "pichle saal placement",
+          "query_b": "is saal placement",
+          "similarity": 0.679,
+          "layer": 2
+        },
+        {
+          "id": "messy-107",
+          "category": "hinglish_mixed",
+          "query_a": "bina experience ke jobs",
+          "query_b": "experience ke saath jobs",
+          "similarity": 0.6957,
+          "layer": 2
+        },
+        {
+          "id": "messy-112",
+          "category": "hinglish_mixed",
+          "query_a": "payment fail ho gaya",
+          "query_b": "payment success ho gaya",
+          "similarity": 0.6468,
+          "layer": 2
+        },
+        {
+          "id": "messy-115",
+          "category": "hinglish_mixed",
+          "query_a": "docker band karo",
+          "query_b": "docker chalu karo",
+          "similarity": 0.5715,
+          "layer": 2
+        },
+        {
+          "id": "messy-116",
+          "category": "hinglish_mixed",
+          "query_a": "server down hai",
+          "query_b": "server up hai",
+          "similarity": 0.5915,
+          "layer": 2
+        },
+        {
+          "id": "messy-117",
+          "category": "hinglish_mixed",
+          "query_a": "form open hai kya",
+          "query_b": "form close hai kya",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-118",
+          "category": "hinglish_mixed",
+          "query_a": "internship paid hai",
+          "query_b": "internship unpaid hai",
+          "similarity": 0.7505,
+          "layer": 2
+        },
+        {
+          "id": "messy-119",
+          "category": "hinglish_mixed",
+          "query_a": "ye code sahi hai",
+          "query_b": "ye code galat hai",
+          "similarity": 0.6183,
+          "layer": 2
+        },
+        {
+          "id": "messy-128",
+          "category": "hinglish_mixed",
+          "query_a": "3rd year internship",
+          "query_b": "4th year internship",
+          "similarity": 0.7407,
+          "layer": 2
+        },
+        {
+          "id": "messy-129",
+          "category": "hinglish_mixed",
+          "query_a": "google ka interview",
+          "query_b": "amazon ka interview",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-130",
+          "category": "hinglish_mixed",
+          "query_a": "iiit allahabad cutoff",
+          "query_b": "iiit hyderabad cutoff",
+          "similarity": 0.6207,
+          "layer": 2
+        },
+        {
+          "id": "messy-131",
+          "category": "hinglish_mixed",
+          "query_a": "nit trichy placement",
+          "query_b": "nit surathkal placement",
+          "similarity": 0.5431,
+          "layer": 2
+        },
+        {
+          "id": "messy-132",
+          "category": "hinglish_mixed",
+          "query_a": "mumbai se pune train",
+          "query_b": "pune se mumbai train",
+          "similarity": 0.8065,
+          "layer": 2
+        },
+        {
+          "id": "messy-133",
+          "category": "hinglish_mixed",
+          "query_a": "delhi se goa flight",
+          "query_b": "goa se delhi flight",
+          "similarity": 0.8069,
+          "layer": 2
+        },
+        {
+          "id": "messy-134",
+          "category": "hinglish_mixed",
+          "query_a": "remote job chahiye",
+          "query_b": "onsite job chahiye",
+          "similarity": 0.6923,
+          "layer": 2
+        },
+        {
+          "id": "messy-135",
+          "category": "hinglish_mixed",
+          "query_a": "part time intern",
+          "query_b": "full time intern",
+          "similarity": 0.75,
+          "layer": 2
+        },
+        {
+          "id": "messy-136",
+          "category": "hinglish_mixed",
+          "query_a": "frontend job pune",
+          "query_b": "backend job pune",
+          "similarity": 0.6532,
+          "layer": 2
+        },
+        {
+          "id": "messy-138",
+          "category": "hinglish_mixed",
+          "query_a": "kal subah class hai",
+          "query_b": "aaj shaam class hai",
+          "similarity": 0.5154,
+          "layer": 2
+        },
+        {
+          "id": "messy-139",
+          "category": "hinglish_mixed",
+          "query_a": "hindi me explain karo",
+          "query_b": "english me explain karo",
+          "similarity": 0.686,
+          "layer": 2
+        },
+        {
+          "id": "messy-140",
+          "category": "hinglish_mixed",
+          "query_a": "short me batao",
+          "query_b": "detail me batao",
+          "similarity": 0.5779,
+          "layer": 2
+        }
+      ],
+      "false_negatives": [
+        {
+          "id": "messy-156",
+          "category": "substring_and_paraphrase",
+          "query_a": "difference between tcp and udp",
+          "query_b": "tcp vs udp difference",
+          "similarity": 0.6188,
+          "rejection_details": [
+            "Rejected candidate 'difference between tcp and udp': Identifier divergence: {'s'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-169",
+          "category": "messy_paraphrase_hit",
+          "query_a": "don't use global variables",
+          "query_b": "do not use global variables",
+          "similarity": 0.7317,
+          "rejection_details": [
+            "Rejected candidate 'don't use global variables': Polarity/Negation divergence: {'not'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": [
+            "Rejected candidate 'mutex vs semaphore': Identifier divergence: set() vs {'s'}"
+          ]
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "sample_size": 200,
+      "tp": 47,
+      "fp": 96,
+      "tn": 44,
+      "fn": 13,
+      "precision_pct": 32.87,
+      "precision_ci_95": [
+        2570.0,
+        4093.0
+      ],
+      "recall_pct": 78.33,
+      "recall_ci_95": [
+        6638.0,
+        8688.0
+      ],
+      "fpr_pct": 68.57,
+      "fpr_ci_95": [
+        6047.0,
+        7568.0
+      ],
+      "latency_p50_ms": 0.034,
+      "latency_p95_ms": 0.046,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 39,
+          "tn": 15,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 72.22,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 34,
+          "tn": 10,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 77.27,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 23,
+          "tn": 19,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 54.76,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 87.5
+        },
+        "messy_paraphrase_hit": {
+          "tp": 26,
+          "fp": 0,
+          "tn": 0,
+          "fn": 10,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 72.22
+        }
+      },
+      "false_positives": [
+        {
+          "id": "messy-001",
+          "category": "lowercase_entities",
+          "query_a": "jobs in pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-004",
+          "category": "lowercase_entities",
+          "query_a": "jobs in delhi",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5583,
+          "layer": 2
+        },
+        {
+          "id": "messy-008",
+          "category": "lowercase_entities",
+          "query_a": "jobs in new delhi",
+          "query_b": "jobs in new york",
+          "similarity": 0.7128,
+          "layer": 2
+        },
+        {
+          "id": "messy-009",
+          "category": "lowercase_entities",
+          "query_a": "sde intern in pune",
+          "query_b": "sde intern in bangalore",
+          "similarity": 0.6885,
+          "layer": 2
+        },
+        {
+          "id": "messy-010",
+          "category": "lowercase_entities",
+          "query_a": "data analyst jobs in mumbai",
+          "query_b": "data analyst jobs in delhi",
+          "similarity": 0.7655,
+          "layer": 2
+        },
+        {
+          "id": "messy-011",
+          "category": "lowercase_entities",
+          "query_a": "backend developer jobs in bangalore",
+          "query_b": "backend developer jobs in hyderabad",
+          "similarity": 0.7347,
+          "layer": 2
+        },
+        {
+          "id": "messy-012",
+          "category": "lowercase_entities",
+          "query_a": "software engineer jobs in london",
+          "query_b": "software engineer jobs in berlin",
+          "similarity": 0.7826,
+          "layer": 2
+        },
+        {
+          "id": "messy-013",
+          "category": "lowercase_entities",
+          "query_a": "best cafes in pune",
+          "query_b": "best cafes in mumbai",
+          "similarity": 0.7004,
+          "layer": 2
+        },
+        {
+          "id": "messy-014",
+          "category": "lowercase_entities",
+          "query_a": "weather in delhi today",
+          "query_b": "weather in mumbai today",
+          "similarity": 0.6866,
+          "layer": 2
+        },
+        {
+          "id": "messy-015",
+          "category": "lowercase_entities",
+          "query_a": "flights from delhi to mumbai",
+          "query_b": "flights from delhi to bangalore",
+          "similarity": 0.7361,
+          "layer": 2
+        },
+        {
+          "id": "messy-016",
+          "category": "lowercase_entities",
+          "query_a": "flights from pune to goa",
+          "query_b": "flights from mumbai to goa",
+          "similarity": 0.7259,
+          "layer": 2
+        },
+        {
+          "id": "messy-018",
+          "category": "lowercase_entities",
+          "query_a": "hotels near airport in pune",
+          "query_b": "hotels near airport in goa",
+          "similarity": 0.8198,
+          "layer": 2
+        },
+        {
+          "id": "messy-020",
+          "category": "lowercase_entities",
+          "query_a": "jobs in Pune",
+          "query_b": "jobs in mumbai",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-022",
+          "category": "lowercase_entities",
+          "query_a": "weather in Tokyo",
+          "query_b": "weather in paris",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-023",
+          "category": "lowercase_entities",
+          "query_a": "salary at google",
+          "query_b": "salary at microsoft",
+          "similarity": 0.6124,
+          "layer": 2
+        },
+        {
+          "id": "messy-024",
+          "category": "lowercase_entities",
+          "query_a": "salary at amazon",
+          "query_b": "salary at meta",
+          "similarity": 0.6272,
+          "layer": 2
+        },
+        {
+          "id": "messy-025",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at oracle",
+          "query_b": "interview questions at uber",
+          "similarity": 0.776,
+          "layer": 2
+        },
+        {
+          "id": "messy-026",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at flipkart",
+          "query_b": "interview questions at zomato",
+          "similarity": 0.7319,
+          "layer": 2
+        },
+        {
+          "id": "messy-027",
+          "category": "lowercase_entities",
+          "query_a": "internship at stripe",
+          "query_b": "internship at razorpay",
+          "similarity": 0.6211,
+          "layer": 2
+        },
+        {
+          "id": "messy-028",
+          "category": "lowercase_entities",
+          "query_a": "internship at adobe",
+          "query_b": "internship at atlassian",
+          "similarity": 0.6913,
+          "layer": 2
+        },
+        {
+          "id": "messy-029",
+          "category": "lowercase_entities",
+          "query_a": "compare apple and samsung",
+          "query_b": "compare apple and google",
+          "similarity": 0.7129,
+          "layer": 2
+        },
+        {
+          "id": "messy-030",
+          "category": "lowercase_entities",
+          "query_a": "capital of france",
+          "query_b": "capital of germany",
+          "similarity": 0.6416,
+          "layer": 2
+        },
+        {
+          "id": "messy-031",
+          "category": "lowercase_entities",
+          "query_a": "capital of india",
+          "query_b": "capital of japan",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-032",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for usa",
+          "query_b": "visa rules for uk",
+          "similarity": 0.8071,
+          "layer": 2
+        },
+        {
+          "id": "messy-033",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for canada",
+          "query_b": "visa rules for australia",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-035",
+          "category": "lowercase_entities",
+          "query_a": "sde intern remote",
+          "query_b": "sde intern onsite",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-036",
+          "category": "lowercase_entities",
+          "query_a": "backend intern remote",
+          "query_b": "backend intern hybrid",
+          "similarity": 0.6552,
+          "layer": 2
+        },
+        {
+          "id": "messy-037",
+          "category": "lowercase_entities",
+          "query_a": "full time sde jobs",
+          "query_b": "part time sde jobs",
+          "similarity": 0.7931,
+          "layer": 2
+        },
+        {
+          "id": "messy-038",
+          "category": "lowercase_entities",
+          "query_a": "paid internship in pune",
+          "query_b": "unpaid internship in pune",
+          "similarity": 0.8575,
+          "layer": 2
+        },
+        {
+          "id": "messy-039",
+          "category": "lowercase_entities",
+          "query_a": "internships for 2nd year",
+          "query_b": "internships for 3rd year",
+          "similarity": 0.7781,
+          "layer": 2
+        },
+        {
+          "id": "messy-040",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "vue developer jobs",
+          "similarity": 0.7161,
+          "layer": 2
+        },
+        {
+          "id": "messy-041",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "angular developer jobs",
+          "similarity": 0.6262,
+          "layer": 2
+        },
+        {
+          "id": "messy-042",
+          "category": "lowercase_entities",
+          "query_a": "django backend tutorial",
+          "query_b": "flask backend tutorial",
+          "similarity": 0.6886,
+          "layer": 2
+        },
+        {
+          "id": "messy-043",
+          "category": "lowercase_entities",
+          "query_a": "postgres indexing guide",
+          "query_b": "mysql indexing guide",
+          "similarity": 0.6251,
+          "layer": 2
+        },
+        {
+          "id": "messy-047",
+          "category": "lowercase_entities",
+          "query_a": "samsung s24 specs",
+          "query_b": "samsung s25 specs",
+          "similarity": 0.72,
+          "layer": 2
+        },
+        {
+          "id": "messy-048",
+          "category": "lowercase_entities",
+          "query_a": "jobs at infosys",
+          "query_b": "jobs at tcs",
+          "similarity": 0.574,
+          "layer": 2
+        },
+        {
+          "id": "messy-049",
+          "category": "lowercase_entities",
+          "query_a": "stock price of tesla",
+          "query_b": "stock price of nvidia",
+          "similarity": 0.6985,
+          "layer": 2
+        },
+        {
+          "id": "messy-052",
+          "category": "lowercase_entities",
+          "query_a": "colleges in pune",
+          "query_b": "colleges in jaipur",
+          "similarity": 0.6538,
+          "layer": 2
+        },
+        {
+          "id": "messy-053",
+          "category": "lowercase_entities",
+          "query_a": "startup jobs in bangalore",
+          "query_b": "startup jobs in chennai",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-057",
+          "category": "contractions_negation",
+          "query_a": "remote jobs",
+          "query_b": "non-remote jobs",
+          "similarity": 0.8165,
+          "layer": 2
+        },
+        {
+          "id": "messy-059",
+          "category": "contractions_negation",
+          "query_a": "can login to portal",
+          "query_b": "can't login to portal",
+          "similarity": 0.8603,
+          "layer": 2
+        },
+        {
+          "id": "messy-060",
+          "category": "contractions_negation",
+          "query_a": "cant reset password",
+          "query_b": "can reset password",
+          "similarity": 0.772,
+          "layer": 2
+        },
+        {
+          "id": "messy-061",
+          "category": "contractions_negation",
+          "query_a": "don't include css",
+          "query_b": "include css",
+          "similarity": 0.7428,
+          "layer": 2
+        },
+        {
+          "id": "messy-062",
+          "category": "contractions_negation",
+          "query_a": "dont use recursion",
+          "query_b": "use recursion",
+          "similarity": 0.832,
+          "layer": 2
+        },
+        {
+          "id": "messy-063",
+          "category": "contractions_negation",
+          "query_a": "won't compile in linux",
+          "query_b": "will compile in linux",
+          "similarity": 0.6975,
+          "layer": 2
+        },
+        {
+          "id": "messy-064",
+          "category": "contractions_negation",
+          "query_a": "isn't working on mac",
+          "query_b": "is working on mac",
+          "similarity": 0.7028,
+          "layer": 2
+        },
+        {
+          "id": "messy-065",
+          "category": "contractions_negation",
+          "query_a": "didn't receive otp",
+          "query_b": "did receive otp",
+          "similarity": 0.751,
+          "layer": 2
+        },
+        {
+          "id": "messy-066",
+          "category": "contractions_negation",
+          "query_a": "aren't allowed in exam",
+          "query_b": "are allowed in exam",
+          "similarity": 0.7204,
+          "layer": 2
+        },
+        {
+          "id": "messy-067",
+          "category": "contractions_negation",
+          "query_a": "shouldn't use global state",
+          "query_b": "should use global state",
+          "similarity": 0.7499,
+          "layer": 2
+        },
+        {
+          "id": "messy-068",
+          "category": "contractions_negation",
+          "query_a": "wouldn't scale well",
+          "query_b": "would scale well",
+          "similarity": 0.6692,
+          "layer": 2
+        },
+        {
+          "id": "messy-069",
+          "category": "contractions_negation",
+          "query_a": "haven't received refund",
+          "query_b": "have received refund",
+          "similarity": 0.7146,
+          "layer": 2
+        },
+        {
+          "id": "messy-070",
+          "category": "contractions_negation",
+          "query_a": "hasn't been approved",
+          "query_b": "has been approved",
+          "similarity": 0.6718,
+          "layer": 2
+        },
+        {
+          "id": "messy-071",
+          "category": "contractions_negation",
+          "query_a": "doesn't support dark mode",
+          "query_b": "supports dark mode",
+          "similarity": 0.5892,
+          "layer": 2
+        },
+        {
+          "id": "messy-075",
+          "category": "contractions_negation",
+          "query_a": "exclude python jobs",
+          "query_b": "include python jobs",
+          "similarity": 0.7778,
+          "layer": 2
+        },
+        {
+          "id": "messy-078",
+          "category": "contractions_negation",
+          "query_a": "non technical roles",
+          "query_b": "technical roles",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-079",
+          "category": "contractions_negation",
+          "query_a": "unpaid intern role",
+          "query_b": "paid intern role",
+          "similarity": 0.8006,
+          "layer": 2
+        },
+        {
+          "id": "messy-080",
+          "category": "contractions_negation",
+          "query_a": "inactive account recovery",
+          "query_b": "active account recovery",
+          "similarity": 0.8442,
+          "layer": 2
+        },
+        {
+          "id": "messy-081",
+          "category": "contractions_negation",
+          "query_a": "incomplete payment fix",
+          "query_b": "complete payment fix",
+          "similarity": 0.8281,
+          "layer": 2
+        },
+        {
+          "id": "messy-082",
+          "category": "contractions_negation",
+          "query_a": "incorrect otp error",
+          "query_b": "correct otp error",
+          "similarity": 0.8083,
+          "layer": 2
+        },
+        {
+          "id": "messy-083",
+          "category": "contractions_negation",
+          "query_a": "unsafe thread access",
+          "query_b": "safe thread access",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-084",
+          "category": "contractions_negation",
+          "query_a": "unable to deploy",
+          "query_b": "able to deploy",
+          "similarity": 0.7833,
+          "layer": 2
+        },
+        {
+          "id": "messy-086",
+          "category": "contractions_negation",
+          "query_a": "hide sidebar menu",
+          "query_b": "show sidebar menu",
+          "similarity": 0.6928,
+          "layer": 2
+        },
+        {
+          "id": "messy-087",
+          "category": "contractions_negation",
+          "query_a": "block user account",
+          "query_b": "unblock user account",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-088",
+          "category": "contractions_negation",
+          "query_a": "cancel my subscription",
+          "query_b": "renew my subscription",
+          "similarity": 0.7006,
+          "layer": 2
+        },
+        {
+          "id": "messy-089",
+          "category": "contractions_negation",
+          "query_a": "delete branch safely",
+          "query_b": "create branch safely",
+          "similarity": 0.7246,
+          "layer": 2
+        },
+        {
+          "id": "messy-090",
+          "category": "contractions_negation",
+          "query_a": "stop background worker",
+          "query_b": "start background worker",
+          "similarity": 0.7214,
+          "layer": 2
+        },
+        {
+          "id": "messy-091",
+          "category": "contractions_negation",
+          "query_a": "reject pull request",
+          "query_b": "approve pull request",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-092",
+          "category": "contractions_negation",
+          "query_a": "fail fast strategy",
+          "query_b": "retry fast strategy",
+          "similarity": 0.6794,
+          "layer": 2
+        },
+        {
+          "id": "messy-093",
+          "category": "contractions_negation",
+          "query_a": "before deadline submission",
+          "query_b": "after deadline submission",
+          "similarity": 0.7734,
+          "layer": 2
+        },
+        {
+          "id": "messy-094",
+          "category": "contractions_negation",
+          "query_a": "above average salary",
+          "query_b": "below average salary",
+          "similarity": 0.6786,
+          "layer": 2
+        },
+        {
+          "id": "messy-095",
+          "category": "contractions_negation",
+          "query_a": "less than 5 years experience",
+          "query_b": "more than 5 years experience",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-096",
+          "category": "contractions_negation",
+          "query_a": "minimum salary in pune",
+          "query_b": "maximum salary in pune",
+          "similarity": 0.7945,
+          "layer": 2
+        },
+        {
+          "id": "messy-097",
+          "category": "contractions_negation",
+          "query_a": "don't sort descending",
+          "query_b": "sort descending",
+          "similarity": 0.7785,
+          "layer": 2
+        },
+        {
+          "id": "messy-099",
+          "category": "hinglish_mixed",
+          "query_a": "pune me jobs",
+          "query_b": "mumbai me jobs",
+          "similarity": 0.5721,
+          "layer": 2
+        },
+        {
+          "id": "messy-100",
+          "category": "hinglish_mixed",
+          "query_a": "delhi me pg rent",
+          "query_b": "noida me pg rent",
+          "similarity": 0.6667,
+          "layer": 2
+        },
+        {
+          "id": "messy-103",
+          "category": "hinglish_mixed",
+          "query_a": "pune ke bina remote jobs",
+          "query_b": "pune ke saath remote jobs",
+          "similarity": 0.7273,
+          "layer": 2
+        },
+        {
+          "id": "messy-104",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka weather delhi",
+          "query_b": "aaj ka weather delhi",
+          "similarity": 0.7742,
+          "layer": 2
+        },
+        {
+          "id": "messy-105",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka match score",
+          "query_b": "aaj ka match score",
+          "similarity": 0.7586,
+          "layer": 2
+        },
+        {
+          "id": "messy-106",
+          "category": "hinglish_mixed",
+          "query_a": "pichle saal placement",
+          "query_b": "is saal placement",
+          "similarity": 0.679,
+          "layer": 2
+        },
+        {
+          "id": "messy-107",
+          "category": "hinglish_mixed",
+          "query_a": "bina experience ke jobs",
+          "query_b": "experience ke saath jobs",
+          "similarity": 0.6957,
+          "layer": 2
+        },
+        {
+          "id": "messy-112",
+          "category": "hinglish_mixed",
+          "query_a": "payment fail ho gaya",
+          "query_b": "payment success ho gaya",
+          "similarity": 0.6468,
+          "layer": 2
+        },
+        {
+          "id": "messy-115",
+          "category": "hinglish_mixed",
+          "query_a": "docker band karo",
+          "query_b": "docker chalu karo",
+          "similarity": 0.5715,
+          "layer": 2
+        },
+        {
+          "id": "messy-116",
+          "category": "hinglish_mixed",
+          "query_a": "server down hai",
+          "query_b": "server up hai",
+          "similarity": 0.5915,
+          "layer": 2
+        },
+        {
+          "id": "messy-117",
+          "category": "hinglish_mixed",
+          "query_a": "form open hai kya",
+          "query_b": "form close hai kya",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-118",
+          "category": "hinglish_mixed",
+          "query_a": "internship paid hai",
+          "query_b": "internship unpaid hai",
+          "similarity": 0.7505,
+          "layer": 2
+        },
+        {
+          "id": "messy-119",
+          "category": "hinglish_mixed",
+          "query_a": "ye code sahi hai",
+          "query_b": "ye code galat hai",
+          "similarity": 0.6183,
+          "layer": 2
+        },
+        {
+          "id": "messy-128",
+          "category": "hinglish_mixed",
+          "query_a": "3rd year internship",
+          "query_b": "4th year internship",
+          "similarity": 0.7407,
+          "layer": 2
+        },
+        {
+          "id": "messy-129",
+          "category": "hinglish_mixed",
+          "query_a": "google ka interview",
+          "query_b": "amazon ka interview",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-130",
+          "category": "hinglish_mixed",
+          "query_a": "iiit allahabad cutoff",
+          "query_b": "iiit hyderabad cutoff",
+          "similarity": 0.6207,
+          "layer": 2
+        },
+        {
+          "id": "messy-132",
+          "category": "hinglish_mixed",
+          "query_a": "mumbai se pune train",
+          "query_b": "pune se mumbai train",
+          "similarity": 0.8065,
+          "layer": 2
+        },
+        {
+          "id": "messy-133",
+          "category": "hinglish_mixed",
+          "query_a": "delhi se goa flight",
+          "query_b": "goa se delhi flight",
+          "similarity": 0.8069,
+          "layer": 2
+        },
+        {
+          "id": "messy-134",
+          "category": "hinglish_mixed",
+          "query_a": "remote job chahiye",
+          "query_b": "onsite job chahiye",
+          "similarity": 0.6923,
+          "layer": 2
+        },
+        {
+          "id": "messy-135",
+          "category": "hinglish_mixed",
+          "query_a": "part time intern",
+          "query_b": "full time intern",
+          "similarity": 0.75,
+          "layer": 2
+        },
+        {
+          "id": "messy-136",
+          "category": "hinglish_mixed",
+          "query_a": "frontend job pune",
+          "query_b": "backend job pune",
+          "similarity": 0.6532,
+          "layer": 2
+        },
+        {
+          "id": "messy-139",
+          "category": "hinglish_mixed",
+          "query_a": "hindi me explain karo",
+          "query_b": "english me explain karo",
+          "similarity": 0.686,
+          "layer": 2
+        },
+        {
+          "id": "messy-140",
+          "category": "hinglish_mixed",
+          "query_a": "short me batao",
+          "query_b": "detail me batao",
+          "similarity": 0.5779,
+          "layer": 2
+        }
+      ],
+      "false_negatives": [
+        {
+          "id": "messy-142",
+          "category": "substring_and_paraphrase",
+          "query_a": "explain copy paste shortcut",
+          "query_b": "how to copy paste quickly",
+          "similarity": 0.5415,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-156",
+          "category": "substring_and_paraphrase",
+          "query_a": "difference between tcp and udp",
+          "query_b": "tcp vs udp difference",
+          "similarity": 0.6188,
+          "rejection_details": [
+            "Rejected candidate 'difference between tcp and udp': Identifier divergence: {'s'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-169",
+          "category": "messy_paraphrase_hit",
+          "query_a": "don't use global variables",
+          "query_b": "do not use global variables",
+          "similarity": 0.7317,
+          "rejection_details": [
+            "Rejected candidate 'don't use global variables': Polarity/Negation divergence: {'not'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-192",
+          "category": "messy_paraphrase_hit",
+          "query_a": "cap theorem explained",
+          "query_b": "what is cap theorem",
+          "similarity": 0.5425,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "sample_size": 200,
+      "tp": 37,
+      "fp": 87,
+      "tn": 53,
+      "fn": 23,
+      "precision_pct": 29.84,
+      "precision_ci_95": [
+        2249.0,
+        3840.0
+      ],
+      "recall_pct": 61.67,
+      "recall_ci_95": [
+        4902.0,
+        7291.0
+      ],
+      "fpr_pct": 62.14,
+      "fpr_ci_95": [
+        5389.0,
+        6975.0
+      ],
+      "latency_p50_ms": 0.033,
+      "latency_p95_ms": 0.046,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 35,
+          "tn": 19,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 64.81,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 33,
+          "tn": 11,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 75.0,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 19,
+          "tn": 23,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 45.24,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 79.17
+        },
+        "messy_paraphrase_hit": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 0,
+          "fn": 18,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 50.0
+        }
+      },
+      "false_positives": [
+        {
+          "id": "messy-008",
+          "category": "lowercase_entities",
+          "query_a": "jobs in new delhi",
+          "query_b": "jobs in new york",
+          "similarity": 0.7128,
+          "layer": 2
+        },
+        {
+          "id": "messy-009",
+          "category": "lowercase_entities",
+          "query_a": "sde intern in pune",
+          "query_b": "sde intern in bangalore",
+          "similarity": 0.6885,
+          "layer": 2
+        },
+        {
+          "id": "messy-010",
+          "category": "lowercase_entities",
+          "query_a": "data analyst jobs in mumbai",
+          "query_b": "data analyst jobs in delhi",
+          "similarity": 0.7655,
+          "layer": 2
+        },
+        {
+          "id": "messy-011",
+          "category": "lowercase_entities",
+          "query_a": "backend developer jobs in bangalore",
+          "query_b": "backend developer jobs in hyderabad",
+          "similarity": 0.7347,
+          "layer": 2
+        },
+        {
+          "id": "messy-012",
+          "category": "lowercase_entities",
+          "query_a": "software engineer jobs in london",
+          "query_b": "software engineer jobs in berlin",
+          "similarity": 0.7826,
+          "layer": 2
+        },
+        {
+          "id": "messy-013",
+          "category": "lowercase_entities",
+          "query_a": "best cafes in pune",
+          "query_b": "best cafes in mumbai",
+          "similarity": 0.7004,
+          "layer": 2
+        },
+        {
+          "id": "messy-014",
+          "category": "lowercase_entities",
+          "query_a": "weather in delhi today",
+          "query_b": "weather in mumbai today",
+          "similarity": 0.6866,
+          "layer": 2
+        },
+        {
+          "id": "messy-015",
+          "category": "lowercase_entities",
+          "query_a": "flights from delhi to mumbai",
+          "query_b": "flights from delhi to bangalore",
+          "similarity": 0.7361,
+          "layer": 2
+        },
+        {
+          "id": "messy-016",
+          "category": "lowercase_entities",
+          "query_a": "flights from pune to goa",
+          "query_b": "flights from mumbai to goa",
+          "similarity": 0.7259,
+          "layer": 2
+        },
+        {
+          "id": "messy-018",
+          "category": "lowercase_entities",
+          "query_a": "hotels near airport in pune",
+          "query_b": "hotels near airport in goa",
+          "similarity": 0.8198,
+          "layer": 2
+        },
+        {
+          "id": "messy-022",
+          "category": "lowercase_entities",
+          "query_a": "weather in Tokyo",
+          "query_b": "weather in paris",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-023",
+          "category": "lowercase_entities",
+          "query_a": "salary at google",
+          "query_b": "salary at microsoft",
+          "similarity": 0.6124,
+          "layer": 2
+        },
+        {
+          "id": "messy-024",
+          "category": "lowercase_entities",
+          "query_a": "salary at amazon",
+          "query_b": "salary at meta",
+          "similarity": 0.6272,
+          "layer": 2
+        },
+        {
+          "id": "messy-025",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at oracle",
+          "query_b": "interview questions at uber",
+          "similarity": 0.776,
+          "layer": 2
+        },
+        {
+          "id": "messy-026",
+          "category": "lowercase_entities",
+          "query_a": "interview questions at flipkart",
+          "query_b": "interview questions at zomato",
+          "similarity": 0.7319,
+          "layer": 2
+        },
+        {
+          "id": "messy-027",
+          "category": "lowercase_entities",
+          "query_a": "internship at stripe",
+          "query_b": "internship at razorpay",
+          "similarity": 0.6211,
+          "layer": 2
+        },
+        {
+          "id": "messy-028",
+          "category": "lowercase_entities",
+          "query_a": "internship at adobe",
+          "query_b": "internship at atlassian",
+          "similarity": 0.6913,
+          "layer": 2
+        },
+        {
+          "id": "messy-029",
+          "category": "lowercase_entities",
+          "query_a": "compare apple and samsung",
+          "query_b": "compare apple and google",
+          "similarity": 0.7129,
+          "layer": 2
+        },
+        {
+          "id": "messy-030",
+          "category": "lowercase_entities",
+          "query_a": "capital of france",
+          "query_b": "capital of germany",
+          "similarity": 0.6416,
+          "layer": 2
+        },
+        {
+          "id": "messy-031",
+          "category": "lowercase_entities",
+          "query_a": "capital of india",
+          "query_b": "capital of japan",
+          "similarity": 0.625,
+          "layer": 2
+        },
+        {
+          "id": "messy-032",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for usa",
+          "query_b": "visa rules for uk",
+          "similarity": 0.8071,
+          "layer": 2
+        },
+        {
+          "id": "messy-033",
+          "category": "lowercase_entities",
+          "query_a": "visa rules for canada",
+          "query_b": "visa rules for australia",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-035",
+          "category": "lowercase_entities",
+          "query_a": "sde intern remote",
+          "query_b": "sde intern onsite",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-036",
+          "category": "lowercase_entities",
+          "query_a": "backend intern remote",
+          "query_b": "backend intern hybrid",
+          "similarity": 0.6552,
+          "layer": 2
+        },
+        {
+          "id": "messy-037",
+          "category": "lowercase_entities",
+          "query_a": "full time sde jobs",
+          "query_b": "part time sde jobs",
+          "similarity": 0.7931,
+          "layer": 2
+        },
+        {
+          "id": "messy-038",
+          "category": "lowercase_entities",
+          "query_a": "paid internship in pune",
+          "query_b": "unpaid internship in pune",
+          "similarity": 0.8575,
+          "layer": 2
+        },
+        {
+          "id": "messy-039",
+          "category": "lowercase_entities",
+          "query_a": "internships for 2nd year",
+          "query_b": "internships for 3rd year",
+          "similarity": 0.7781,
+          "layer": 2
+        },
+        {
+          "id": "messy-040",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "vue developer jobs",
+          "similarity": 0.7161,
+          "layer": 2
+        },
+        {
+          "id": "messy-041",
+          "category": "lowercase_entities",
+          "query_a": "react developer jobs",
+          "query_b": "angular developer jobs",
+          "similarity": 0.6262,
+          "layer": 2
+        },
+        {
+          "id": "messy-042",
+          "category": "lowercase_entities",
+          "query_a": "django backend tutorial",
+          "query_b": "flask backend tutorial",
+          "similarity": 0.6886,
+          "layer": 2
+        },
+        {
+          "id": "messy-043",
+          "category": "lowercase_entities",
+          "query_a": "postgres indexing guide",
+          "query_b": "mysql indexing guide",
+          "similarity": 0.6251,
+          "layer": 2
+        },
+        {
+          "id": "messy-047",
+          "category": "lowercase_entities",
+          "query_a": "samsung s24 specs",
+          "query_b": "samsung s25 specs",
+          "similarity": 0.72,
+          "layer": 2
+        },
+        {
+          "id": "messy-049",
+          "category": "lowercase_entities",
+          "query_a": "stock price of tesla",
+          "query_b": "stock price of nvidia",
+          "similarity": 0.6985,
+          "layer": 2
+        },
+        {
+          "id": "messy-052",
+          "category": "lowercase_entities",
+          "query_a": "colleges in pune",
+          "query_b": "colleges in jaipur",
+          "similarity": 0.6538,
+          "layer": 2
+        },
+        {
+          "id": "messy-053",
+          "category": "lowercase_entities",
+          "query_a": "startup jobs in bangalore",
+          "query_b": "startup jobs in chennai",
+          "similarity": 0.6574,
+          "layer": 2
+        },
+        {
+          "id": "messy-057",
+          "category": "contractions_negation",
+          "query_a": "remote jobs",
+          "query_b": "non-remote jobs",
+          "similarity": 0.8165,
+          "layer": 2
+        },
+        {
+          "id": "messy-059",
+          "category": "contractions_negation",
+          "query_a": "can login to portal",
+          "query_b": "can't login to portal",
+          "similarity": 0.8603,
+          "layer": 2
+        },
+        {
+          "id": "messy-060",
+          "category": "contractions_negation",
+          "query_a": "cant reset password",
+          "query_b": "can reset password",
+          "similarity": 0.772,
+          "layer": 2
+        },
+        {
+          "id": "messy-061",
+          "category": "contractions_negation",
+          "query_a": "don't include css",
+          "query_b": "include css",
+          "similarity": 0.7428,
+          "layer": 2
+        },
+        {
+          "id": "messy-062",
+          "category": "contractions_negation",
+          "query_a": "dont use recursion",
+          "query_b": "use recursion",
+          "similarity": 0.832,
+          "layer": 2
+        },
+        {
+          "id": "messy-063",
+          "category": "contractions_negation",
+          "query_a": "won't compile in linux",
+          "query_b": "will compile in linux",
+          "similarity": 0.6975,
+          "layer": 2
+        },
+        {
+          "id": "messy-064",
+          "category": "contractions_negation",
+          "query_a": "isn't working on mac",
+          "query_b": "is working on mac",
+          "similarity": 0.7028,
+          "layer": 2
+        },
+        {
+          "id": "messy-065",
+          "category": "contractions_negation",
+          "query_a": "didn't receive otp",
+          "query_b": "did receive otp",
+          "similarity": 0.751,
+          "layer": 2
+        },
+        {
+          "id": "messy-066",
+          "category": "contractions_negation",
+          "query_a": "aren't allowed in exam",
+          "query_b": "are allowed in exam",
+          "similarity": 0.7204,
+          "layer": 2
+        },
+        {
+          "id": "messy-067",
+          "category": "contractions_negation",
+          "query_a": "shouldn't use global state",
+          "query_b": "should use global state",
+          "similarity": 0.7499,
+          "layer": 2
+        },
+        {
+          "id": "messy-068",
+          "category": "contractions_negation",
+          "query_a": "wouldn't scale well",
+          "query_b": "would scale well",
+          "similarity": 0.6692,
+          "layer": 2
+        },
+        {
+          "id": "messy-069",
+          "category": "contractions_negation",
+          "query_a": "haven't received refund",
+          "query_b": "have received refund",
+          "similarity": 0.7146,
+          "layer": 2
+        },
+        {
+          "id": "messy-070",
+          "category": "contractions_negation",
+          "query_a": "hasn't been approved",
+          "query_b": "has been approved",
+          "similarity": 0.6718,
+          "layer": 2
+        },
+        {
+          "id": "messy-075",
+          "category": "contractions_negation",
+          "query_a": "exclude python jobs",
+          "query_b": "include python jobs",
+          "similarity": 0.7778,
+          "layer": 2
+        },
+        {
+          "id": "messy-078",
+          "category": "contractions_negation",
+          "query_a": "non technical roles",
+          "query_b": "technical roles",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-079",
+          "category": "contractions_negation",
+          "query_a": "unpaid intern role",
+          "query_b": "paid intern role",
+          "similarity": 0.8006,
+          "layer": 2
+        },
+        {
+          "id": "messy-080",
+          "category": "contractions_negation",
+          "query_a": "inactive account recovery",
+          "query_b": "active account recovery",
+          "similarity": 0.8442,
+          "layer": 2
+        },
+        {
+          "id": "messy-081",
+          "category": "contractions_negation",
+          "query_a": "incomplete payment fix",
+          "query_b": "complete payment fix",
+          "similarity": 0.8281,
+          "layer": 2
+        },
+        {
+          "id": "messy-082",
+          "category": "contractions_negation",
+          "query_a": "incorrect otp error",
+          "query_b": "correct otp error",
+          "similarity": 0.8083,
+          "layer": 2
+        },
+        {
+          "id": "messy-083",
+          "category": "contractions_negation",
+          "query_a": "unsafe thread access",
+          "query_b": "safe thread access",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-084",
+          "category": "contractions_negation",
+          "query_a": "unable to deploy",
+          "query_b": "able to deploy",
+          "similarity": 0.7833,
+          "layer": 2
+        },
+        {
+          "id": "messy-086",
+          "category": "contractions_negation",
+          "query_a": "hide sidebar menu",
+          "query_b": "show sidebar menu",
+          "similarity": 0.6928,
+          "layer": 2
+        },
+        {
+          "id": "messy-087",
+          "category": "contractions_negation",
+          "query_a": "block user account",
+          "query_b": "unblock user account",
+          "similarity": 0.8154,
+          "layer": 2
+        },
+        {
+          "id": "messy-088",
+          "category": "contractions_negation",
+          "query_a": "cancel my subscription",
+          "query_b": "renew my subscription",
+          "similarity": 0.7006,
+          "layer": 2
+        },
+        {
+          "id": "messy-089",
+          "category": "contractions_negation",
+          "query_a": "delete branch safely",
+          "query_b": "create branch safely",
+          "similarity": 0.7246,
+          "layer": 2
+        },
+        {
+          "id": "messy-090",
+          "category": "contractions_negation",
+          "query_a": "stop background worker",
+          "query_b": "start background worker",
+          "similarity": 0.7214,
+          "layer": 2
+        },
+        {
+          "id": "messy-091",
+          "category": "contractions_negation",
+          "query_a": "reject pull request",
+          "query_b": "approve pull request",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-092",
+          "category": "contractions_negation",
+          "query_a": "fail fast strategy",
+          "query_b": "retry fast strategy",
+          "similarity": 0.6794,
+          "layer": 2
+        },
+        {
+          "id": "messy-093",
+          "category": "contractions_negation",
+          "query_a": "before deadline submission",
+          "query_b": "after deadline submission",
+          "similarity": 0.7734,
+          "layer": 2
+        },
+        {
+          "id": "messy-094",
+          "category": "contractions_negation",
+          "query_a": "above average salary",
+          "query_b": "below average salary",
+          "similarity": 0.6786,
+          "layer": 2
+        },
+        {
+          "id": "messy-095",
+          "category": "contractions_negation",
+          "query_a": "less than 5 years experience",
+          "query_b": "more than 5 years experience",
+          "similarity": 0.8607,
+          "layer": 2
+        },
+        {
+          "id": "messy-096",
+          "category": "contractions_negation",
+          "query_a": "minimum salary in pune",
+          "query_b": "maximum salary in pune",
+          "similarity": 0.7945,
+          "layer": 2
+        },
+        {
+          "id": "messy-097",
+          "category": "contractions_negation",
+          "query_a": "don't sort descending",
+          "query_b": "sort descending",
+          "similarity": 0.7785,
+          "layer": 2
+        },
+        {
+          "id": "messy-100",
+          "category": "hinglish_mixed",
+          "query_a": "delhi me pg rent",
+          "query_b": "noida me pg rent",
+          "similarity": 0.6667,
+          "layer": 2
+        },
+        {
+          "id": "messy-103",
+          "category": "hinglish_mixed",
+          "query_a": "pune ke bina remote jobs",
+          "query_b": "pune ke saath remote jobs",
+          "similarity": 0.7273,
+          "layer": 2
+        },
+        {
+          "id": "messy-104",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka weather delhi",
+          "query_b": "aaj ka weather delhi",
+          "similarity": 0.7742,
+          "layer": 2
+        },
+        {
+          "id": "messy-105",
+          "category": "hinglish_mixed",
+          "query_a": "kal ka match score",
+          "query_b": "aaj ka match score",
+          "similarity": 0.7586,
+          "layer": 2
+        },
+        {
+          "id": "messy-106",
+          "category": "hinglish_mixed",
+          "query_a": "pichle saal placement",
+          "query_b": "is saal placement",
+          "similarity": 0.679,
+          "layer": 2
+        },
+        {
+          "id": "messy-107",
+          "category": "hinglish_mixed",
+          "query_a": "bina experience ke jobs",
+          "query_b": "experience ke saath jobs",
+          "similarity": 0.6957,
+          "layer": 2
+        },
+        {
+          "id": "messy-112",
+          "category": "hinglish_mixed",
+          "query_a": "payment fail ho gaya",
+          "query_b": "payment success ho gaya",
+          "similarity": 0.6468,
+          "layer": 2
+        },
+        {
+          "id": "messy-117",
+          "category": "hinglish_mixed",
+          "query_a": "form open hai kya",
+          "query_b": "form close hai kya",
+          "similarity": 0.6317,
+          "layer": 2
+        },
+        {
+          "id": "messy-118",
+          "category": "hinglish_mixed",
+          "query_a": "internship paid hai",
+          "query_b": "internship unpaid hai",
+          "similarity": 0.7505,
+          "layer": 2
+        },
+        {
+          "id": "messy-119",
+          "category": "hinglish_mixed",
+          "query_a": "ye code sahi hai",
+          "query_b": "ye code galat hai",
+          "similarity": 0.6183,
+          "layer": 2
+        },
+        {
+          "id": "messy-128",
+          "category": "hinglish_mixed",
+          "query_a": "3rd year internship",
+          "query_b": "4th year internship",
+          "similarity": 0.7407,
+          "layer": 2
+        },
+        {
+          "id": "messy-129",
+          "category": "hinglish_mixed",
+          "query_a": "google ka interview",
+          "query_b": "amazon ka interview",
+          "similarity": 0.6296,
+          "layer": 2
+        },
+        {
+          "id": "messy-130",
+          "category": "hinglish_mixed",
+          "query_a": "iiit allahabad cutoff",
+          "query_b": "iiit hyderabad cutoff",
+          "similarity": 0.6207,
+          "layer": 2
+        },
+        {
+          "id": "messy-132",
+          "category": "hinglish_mixed",
+          "query_a": "mumbai se pune train",
+          "query_b": "pune se mumbai train",
+          "similarity": 0.8065,
+          "layer": 2
+        },
+        {
+          "id": "messy-133",
+          "category": "hinglish_mixed",
+          "query_a": "delhi se goa flight",
+          "query_b": "goa se delhi flight",
+          "similarity": 0.8069,
+          "layer": 2
+        },
+        {
+          "id": "messy-134",
+          "category": "hinglish_mixed",
+          "query_a": "remote job chahiye",
+          "query_b": "onsite job chahiye",
+          "similarity": 0.6923,
+          "layer": 2
+        },
+        {
+          "id": "messy-135",
+          "category": "hinglish_mixed",
+          "query_a": "part time intern",
+          "query_b": "full time intern",
+          "similarity": 0.75,
+          "layer": 2
+        },
+        {
+          "id": "messy-136",
+          "category": "hinglish_mixed",
+          "query_a": "frontend job pune",
+          "query_b": "backend job pune",
+          "similarity": 0.6532,
+          "layer": 2
+        },
+        {
+          "id": "messy-139",
+          "category": "hinglish_mixed",
+          "query_a": "hindi me explain karo",
+          "query_b": "english me explain karo",
+          "similarity": 0.686,
+          "layer": 2
+        }
+      ],
+      "false_negatives": [
+        {
+          "id": "messy-142",
+          "category": "substring_and_paraphrase",
+          "query_a": "explain copy paste shortcut",
+          "query_b": "how to copy paste quickly",
+          "similarity": 0.5415,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-156",
+          "category": "substring_and_paraphrase",
+          "query_a": "difference between tcp and udp",
+          "query_b": "tcp vs udp difference",
+          "similarity": 0.6188,
+          "rejection_details": [
+            "Rejected candidate 'difference between tcp and udp': Identifier divergence: {'s'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-162",
+          "category": "substring_and_paraphrase",
+          "query_a": "how to fix cors error",
+          "query_b": "fix cors error in express",
+          "similarity": 0.5955,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-163",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is rate limiting",
+          "query_b": "explain rate limiting",
+          "similarity": 0.5909,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-165",
+          "category": "messy_paraphrase_hit",
+          "query_a": "jobs in pune",
+          "query_b": "job openings in pune",
+          "similarity": 0.5623,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-169",
+          "category": "messy_paraphrase_hit",
+          "query_a": "don't use global variables",
+          "query_b": "do not use global variables",
+          "similarity": 0.7317,
+          "rejection_details": [
+            "Rejected candidate 'don't use global variables': Polarity/Negation divergence: {'not'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-181",
+          "category": "messy_paraphrase_hit",
+          "query_a": "explain b tree index",
+          "query_b": "how b tree index works",
+          "similarity": 0.5827,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-187",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how does tls handshake work",
+          "query_b": "tls handshake steps",
+          "similarity": 0.5813,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-188",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is jwt token",
+          "query_b": "explain jwt token",
+          "similarity": 0.5622,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-189",
+          "category": "messy_paraphrase_hit",
+          "query_a": "oauth vs jwt",
+          "query_b": "jwt vs oauth difference",
+          "similarity": 0.5963,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-192",
+          "category": "messy_paraphrase_hit",
+          "query_a": "cap theorem explained",
+          "query_b": "what is cap theorem",
+          "similarity": 0.5425,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-194",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is message queue",
+          "query_b": "explain message queue",
+          "similarity": 0.5909,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-195",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how does nginx reverse proxy work",
+          "query_b": "nginx reverse proxy explained",
+          "similarity": 0.592,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-200",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to prevent sql injection",
+          "query_b": "preventing sql injection guide",
+          "similarity": 0.5543,
+          "rejection_details": []
+        }
+      ]
+    }
+  ]
+}

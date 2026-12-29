@@ -1,0 +1,847 @@
+{
+  "benchmark_name": "Messy Lowercase & Hinglish Semantic Cache Evaluation",
+  "dataset": "backend/data/eval/cache_messy_queries.jsonl",
+  "total_pairs": 200,
+  "production_threshold": 0.55,
+  "production_metrics": {
+    "threshold": 0.55,
+    "sample_size": 200,
+    "tp": 48,
+    "fp": 0,
+    "tn": 140,
+    "fn": 12,
+    "precision_pct": 100.0,
+    "precision_ci_95": [
+      92.59,
+      100.0
+    ],
+    "recall_pct": 80.0,
+    "recall_ci_95": [
+      68.22,
+      88.17
+    ],
+    "fpr_pct": 0.0,
+    "fpr_ci_95": [
+      0.0,
+      2.67
+    ],
+    "latency_p50_ms": 0.041,
+    "latency_p95_ms": 0.056,
+    "categories": {
+      "lowercase_entities": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 54,
+        "fn": 0,
+        "total": 54,
+        "fpr_pct": 0.0,
+        "recall_pct": null
+      },
+      "contractions_negation": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 44,
+        "fn": 0,
+        "total": 44,
+        "fpr_pct": 0.0,
+        "recall_pct": null
+      },
+      "hinglish_mixed": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 42,
+        "fn": 0,
+        "total": 42,
+        "fpr_pct": 0.0,
+        "recall_pct": null
+      },
+      "substring_and_paraphrase": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3,
+        "total": 24,
+        "fpr_pct": 0.0,
+        "recall_pct": 87.5
+      },
+      "messy_paraphrase_hit": {
+        "tp": 27,
+        "fp": 0,
+        "tn": 0,
+        "fn": 9,
+        "total": 36,
+        "fpr_pct": 0.0,
+        "recall_pct": 75.0
+      }
+    },
+    "false_positives": [],
+    "false_negatives": [
+      {
+        "id": "messy-142",
+        "category": "substring_and_paraphrase",
+        "query_a": "explain copy paste shortcut",
+        "query_b": "how to copy paste quickly",
+        "similarity": 0.5415,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-158",
+        "category": "substring_and_paraphrase",
+        "query_a": "what is a deadlock in os",
+        "query_b": "deadlock in operating system",
+        "similarity": 0.4763,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-162",
+        "category": "substring_and_paraphrase",
+        "query_a": "how to fix cors error",
+        "query_b": "fix cors error in express",
+        "similarity": 0.5955,
+        "rejection_details": [
+          "Rejected candidate 'how to fix cors error': Exclusive category divergence: {'express'} vs set()"
+        ]
+      },
+      {
+        "id": "messy-178",
+        "category": "messy_paraphrase_hit",
+        "query_a": "http vs https",
+        "query_b": "difference between http and https",
+        "similarity": 0.4846,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-180",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is indexing in sql",
+        "query_b": "sql indexing explained",
+        "similarity": 0.4502,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-182",
+        "category": "messy_paraphrase_hit",
+        "query_a": "process vs thread",
+        "query_b": "difference between process and thread",
+        "similarity": 0.467,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-183",
+        "category": "messy_paraphrase_hit",
+        "query_a": "mutex vs semaphore",
+        "query_b": "difference between mutex and semaphore",
+        "similarity": 0.515,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-184",
+        "category": "messy_paraphrase_hit",
+        "query_a": "dfs vs bfs",
+        "query_b": "difference between bfs and dfs",
+        "similarity": 0.3402,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-190",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is crdt",
+        "query_b": "explain crdt",
+        "similarity": 0.3254,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-192",
+        "category": "messy_paraphrase_hit",
+        "query_a": "cap theorem explained",
+        "query_b": "what is cap theorem",
+        "similarity": 0.5425,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-198",
+        "category": "messy_paraphrase_hit",
+        "query_a": "how to detect cycle in graph",
+        "query_b": "cycle detection in directed graph",
+        "similarity": 0.4914,
+        "rejection_details": []
+      },
+      {
+        "id": "messy-199",
+        "category": "messy_paraphrase_hit",
+        "query_a": "what is idempotency in api",
+        "query_b": "api idempotency explained",
+        "similarity": 0.4954,
+        "rejection_details": []
+      }
+    ]
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.4,
+      "sample_size": 200,
+      "tp": 57,
+      "fp": 0,
+      "tn": 140,
+      "fn": 3,
+      "precision_pct": 100.0,
+      "precision_ci_95": [
+        93.69,
+        100.0
+      ],
+      "recall_pct": 95.0,
+      "recall_ci_95": [
+        86.3,
+        98.29
+      ],
+      "fpr_pct": 0.0,
+      "fpr_ci_95": [
+        0.0,
+        2.67
+      ],
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.054,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 44,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 42,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 23,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 95.83
+        },
+        "messy_paraphrase_hit": {
+          "tp": 34,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 94.44
+        }
+      },
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "id": "messy-162",
+          "category": "substring_and_paraphrase",
+          "query_a": "how to fix cors error",
+          "query_b": "fix cors error in express",
+          "similarity": 0.5955,
+          "rejection_details": [
+            "Rejected candidate 'how to fix cors error': Exclusive category divergence: {'express'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "sample_size": 200,
+      "tp": 51,
+      "fp": 0,
+      "tn": 140,
+      "fn": 9,
+      "precision_pct": 100.0,
+      "precision_ci_95": [
+        93.0,
+        100.0
+      ],
+      "recall_pct": 85.0,
+      "recall_ci_95": [
+        73.89,
+        91.9
+      ],
+      "fpr_pct": 0.0,
+      "fpr_ci_95": [
+        0.0,
+        2.67
+      ],
+      "latency_p50_ms": 0.041,
+      "latency_p95_ms": 0.055,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 44,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 42,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 91.67
+        },
+        "messy_paraphrase_hit": {
+          "tp": 29,
+          "fp": 0,
+          "tn": 0,
+          "fn": 7,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 80.56
+        }
+      },
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-162",
+          "category": "substring_and_paraphrase",
+          "query_a": "how to fix cors error",
+          "query_b": "fix cors error in express",
+          "similarity": 0.5955,
+          "rejection_details": [
+            "Rejected candidate 'how to fix cors error': Exclusive category divergence: {'express'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "sample_size": 200,
+      "tp": 48,
+      "fp": 0,
+      "tn": 140,
+      "fn": 12,
+      "precision_pct": 100.0,
+      "precision_ci_95": [
+        92.59,
+        100.0
+      ],
+      "recall_pct": 80.0,
+      "recall_ci_95": [
+        68.22,
+        88.17
+      ],
+      "fpr_pct": 0.0,
+      "fpr_ci_95": [
+        0.0,
+        2.67
+      ],
+      "latency_p50_ms": 0.04,
+      "latency_p95_ms": 0.057,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 44,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 42,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 21,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 87.5
+        },
+        "messy_paraphrase_hit": {
+          "tp": 27,
+          "fp": 0,
+          "tn": 0,
+          "fn": 9,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 75.0
+        }
+      },
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "id": "messy-142",
+          "category": "substring_and_paraphrase",
+          "query_a": "explain copy paste shortcut",
+          "query_b": "how to copy paste quickly",
+          "similarity": 0.5415,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-162",
+          "category": "substring_and_paraphrase",
+          "query_a": "how to fix cors error",
+          "query_b": "fix cors error in express",
+          "similarity": 0.5955,
+          "rejection_details": [
+            "Rejected candidate 'how to fix cors error': Exclusive category divergence: {'express'} vs set()"
+          ]
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-192",
+          "category": "messy_paraphrase_hit",
+          "query_a": "cap theorem explained",
+          "query_b": "what is cap theorem",
+          "similarity": 0.5425,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "sample_size": 200,
+      "tp": 39,
+      "fp": 0,
+      "tn": 140,
+      "fn": 21,
+      "precision_pct": 100.0,
+      "precision_ci_95": [
+        91.03,
+        100.0
+      ],
+      "recall_pct": 65.0,
+      "recall_ci_95": [
+        52.36,
+        75.83
+      ],
+      "fpr_pct": 0.0,
+      "fpr_ci_95": [
+        0.0,
+        2.67
+      ],
+      "latency_p50_ms": 0.039,
+      "latency_p95_ms": 0.055,
+      "categories": {
+        "lowercase_entities": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 54,
+          "fn": 0,
+          "total": 54,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "contractions_negation": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 44,
+          "fn": 0,
+          "total": 44,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "hinglish_mixed": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 42,
+          "fn": 0,
+          "total": 42,
+          "fpr_pct": 0.0,
+          "recall_pct": null
+        },
+        "substring_and_paraphrase": {
+          "tp": 20,
+          "fp": 0,
+          "tn": 0,
+          "fn": 4,
+          "total": 24,
+          "fpr_pct": 0.0,
+          "recall_pct": 83.33
+        },
+        "messy_paraphrase_hit": {
+          "tp": 19,
+          "fp": 0,
+          "tn": 0,
+          "fn": 17,
+          "total": 36,
+          "fpr_pct": 0.0,
+          "recall_pct": 52.78
+        }
+      },
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "id": "messy-142",
+          "category": "substring_and_paraphrase",
+          "query_a": "explain copy paste shortcut",
+          "query_b": "how to copy paste quickly",
+          "similarity": 0.5415,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-158",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is a deadlock in os",
+          "query_b": "deadlock in operating system",
+          "similarity": 0.4763,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-162",
+          "category": "substring_and_paraphrase",
+          "query_a": "how to fix cors error",
+          "query_b": "fix cors error in express",
+          "similarity": 0.5955,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-163",
+          "category": "substring_and_paraphrase",
+          "query_a": "what is rate limiting",
+          "query_b": "explain rate limiting",
+          "similarity": 0.5909,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-165",
+          "category": "messy_paraphrase_hit",
+          "query_a": "jobs in pune",
+          "query_b": "job openings in pune",
+          "similarity": 0.5623,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-178",
+          "category": "messy_paraphrase_hit",
+          "query_a": "http vs https",
+          "query_b": "difference between http and https",
+          "similarity": 0.4846,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-180",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is indexing in sql",
+          "query_b": "sql indexing explained",
+          "similarity": 0.4502,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-181",
+          "category": "messy_paraphrase_hit",
+          "query_a": "explain b tree index",
+          "query_b": "how b tree index works",
+          "similarity": 0.5827,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-182",
+          "category": "messy_paraphrase_hit",
+          "query_a": "process vs thread",
+          "query_b": "difference between process and thread",
+          "similarity": 0.467,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-183",
+          "category": "messy_paraphrase_hit",
+          "query_a": "mutex vs semaphore",
+          "query_b": "difference between mutex and semaphore",
+          "similarity": 0.515,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-184",
+          "category": "messy_paraphrase_hit",
+          "query_a": "dfs vs bfs",
+          "query_b": "difference between bfs and dfs",
+          "similarity": 0.3402,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-187",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how does tls handshake work",
+          "query_b": "tls handshake steps",
+          "similarity": 0.5813,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-188",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is jwt token",
+          "query_b": "explain jwt token",
+          "similarity": 0.5622,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-189",
+          "category": "messy_paraphrase_hit",
+          "query_a": "oauth vs jwt",
+          "query_b": "jwt vs oauth difference",
+          "similarity": 0.5963,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-190",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is crdt",
+          "query_b": "explain crdt",
+          "similarity": 0.3254,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-192",
+          "category": "messy_paraphrase_hit",
+          "query_a": "cap theorem explained",
+          "query_b": "what is cap theorem",
+          "similarity": 0.5425,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-194",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is message queue",
+          "query_b": "explain message queue",
+          "similarity": 0.5909,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-195",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how does nginx reverse proxy work",
+          "query_b": "nginx reverse proxy explained",
+          "similarity": 0.592,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-198",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to detect cycle in graph",
+          "query_b": "cycle detection in directed graph",
+          "similarity": 0.4914,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-199",
+          "category": "messy_paraphrase_hit",
+          "query_a": "what is idempotency in api",
+          "query_b": "api idempotency explained",
+          "similarity": 0.4954,
+          "rejection_details": []
+        },
+        {
+          "id": "messy-200",
+          "category": "messy_paraphrase_hit",
+          "query_a": "how to prevent sql injection",
+          "query_b": "preventing sql injection guide",
+          "similarity": 0.5543,
+          "rejection_details": []
+        }
+      ]
+    }
+  ]
+}

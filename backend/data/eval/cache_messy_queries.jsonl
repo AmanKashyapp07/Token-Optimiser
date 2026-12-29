@@ -1,0 +1,200 @@
+{"id": "messy-001", "category": "lowercase_entities", "query_a": "jobs in pune", "query_b": "jobs in mumbai", "expected_hit": false}
+{"id": "messy-002", "category": "lowercase_entities", "query_a": "jobs in pune", "query_b": "jobs in bangalore", "expected_hit": false}
+{"id": "messy-003", "category": "lowercase_entities", "query_a": "jobs in pune", "query_b": "jobs in hyderabad", "expected_hit": false}
+{"id": "messy-004", "category": "lowercase_entities", "query_a": "jobs in delhi", "query_b": "jobs in mumbai", "expected_hit": false}
+{"id": "messy-005", "category": "lowercase_entities", "query_a": "jobs in noida", "query_b": "jobs in gurgaon", "expected_hit": false}
+{"id": "messy-006", "category": "lowercase_entities", "query_a": "jobs in gurugram", "query_b": "jobs in bengaluru", "expected_hit": false}
+{"id": "messy-007", "category": "lowercase_entities", "query_a": "jobs in chennai", "query_b": "jobs in kolkata", "expected_hit": false}
+{"id": "messy-008", "category": "lowercase_entities", "query_a": "jobs in new delhi", "query_b": "jobs in new york", "expected_hit": false}
+{"id": "messy-009", "category": "lowercase_entities", "query_a": "sde intern in pune", "query_b": "sde intern in bangalore", "expected_hit": false}
+{"id": "messy-010", "category": "lowercase_entities", "query_a": "data analyst jobs in mumbai", "query_b": "data analyst jobs in delhi", "expected_hit": false}
+{"id": "messy-011", "category": "lowercase_entities", "query_a": "backend developer jobs in bangalore", "query_b": "backend developer jobs in hyderabad", "expected_hit": false}
+{"id": "messy-012", "category": "lowercase_entities", "query_a": "software engineer jobs in london", "query_b": "software engineer jobs in berlin", "expected_hit": false}
+{"id": "messy-013", "category": "lowercase_entities", "query_a": "best cafes in pune", "query_b": "best cafes in mumbai", "expected_hit": false}
+{"id": "messy-014", "category": "lowercase_entities", "query_a": "weather in delhi today", "query_b": "weather in mumbai today", "expected_hit": false}
+{"id": "messy-015", "category": "lowercase_entities", "query_a": "flights from delhi to mumbai", "query_b": "flights from delhi to bangalore", "expected_hit": false}
+{"id": "messy-016", "category": "lowercase_entities", "query_a": "flights from pune to goa", "query_b": "flights from mumbai to goa", "expected_hit": false}
+{"id": "messy-017", "category": "lowercase_entities", "query_a": "train from delhi to patna", "query_b": "train from delhi to lucknow", "expected_hit": false}
+{"id": "messy-018", "category": "lowercase_entities", "query_a": "hotels near airport in pune", "query_b": "hotels near airport in goa", "expected_hit": false}
+{"id": "messy-019", "category": "lowercase_entities", "query_a": "rent in koramangala", "query_b": "rent in indiranagar", "expected_hit": false}
+{"id": "messy-020", "category": "lowercase_entities", "query_a": "jobs in Pune", "query_b": "jobs in mumbai", "expected_hit": false}
+{"id": "messy-021", "category": "lowercase_entities", "query_a": "jobs in Bangalore", "query_b": "jobs in hyderabad", "expected_hit": false}
+{"id": "messy-022", "category": "lowercase_entities", "query_a": "weather in Tokyo", "query_b": "weather in paris", "expected_hit": false}
+{"id": "messy-023", "category": "lowercase_entities", "query_a": "salary at google", "query_b": "salary at microsoft", "expected_hit": false}
+{"id": "messy-024", "category": "lowercase_entities", "query_a": "salary at amazon", "query_b": "salary at meta", "expected_hit": false}
+{"id": "messy-025", "category": "lowercase_entities", "query_a": "interview questions at oracle", "query_b": "interview questions at uber", "expected_hit": false}
+{"id": "messy-026", "category": "lowercase_entities", "query_a": "interview questions at flipkart", "query_b": "interview questions at zomato", "expected_hit": false}
+{"id": "messy-027", "category": "lowercase_entities", "query_a": "internship at stripe", "query_b": "internship at razorpay", "expected_hit": false}
+{"id": "messy-028", "category": "lowercase_entities", "query_a": "internship at adobe", "query_b": "internship at atlassian", "expected_hit": false}
+{"id": "messy-029", "category": "lowercase_entities", "query_a": "compare apple and samsung", "query_b": "compare apple and google", "expected_hit": false}
+{"id": "messy-030", "category": "lowercase_entities", "query_a": "capital of france", "query_b": "capital of germany", "expected_hit": false}
+{"id": "messy-031", "category": "lowercase_entities", "query_a": "capital of india", "query_b": "capital of japan", "expected_hit": false}
+{"id": "messy-032", "category": "lowercase_entities", "query_a": "visa rules for usa", "query_b": "visa rules for uk", "expected_hit": false}
+{"id": "messy-033", "category": "lowercase_entities", "query_a": "visa rules for canada", "query_b": "visa rules for australia", "expected_hit": false}
+{"id": "messy-034", "category": "lowercase_entities", "query_a": "jobs for freshers", "query_b": "jobs for experienced", "expected_hit": false}
+{"id": "messy-035", "category": "lowercase_entities", "query_a": "sde intern remote", "query_b": "sde intern onsite", "expected_hit": false}
+{"id": "messy-036", "category": "lowercase_entities", "query_a": "backend intern remote", "query_b": "backend intern hybrid", "expected_hit": false}
+{"id": "messy-037", "category": "lowercase_entities", "query_a": "full time sde jobs", "query_b": "part time sde jobs", "expected_hit": false}
+{"id": "messy-038", "category": "lowercase_entities", "query_a": "paid internship in pune", "query_b": "unpaid internship in pune", "expected_hit": false}
+{"id": "messy-039", "category": "lowercase_entities", "query_a": "internships for 2nd year", "query_b": "internships for 3rd year", "expected_hit": false}
+{"id": "messy-040", "category": "lowercase_entities", "query_a": "react developer jobs", "query_b": "vue developer jobs", "expected_hit": false}
+{"id": "messy-041", "category": "lowercase_entities", "query_a": "react developer jobs", "query_b": "angular developer jobs", "expected_hit": false}
+{"id": "messy-042", "category": "lowercase_entities", "query_a": "django backend tutorial", "query_b": "flask backend tutorial", "expected_hit": false}
+{"id": "messy-043", "category": "lowercase_entities", "query_a": "postgres indexing guide", "query_b": "mysql indexing guide", "expected_hit": false}
+{"id": "messy-044", "category": "lowercase_entities", "query_a": "redis vs memcached", "query_b": "redis vs kafka", "expected_hit": false}
+{"id": "messy-045", "category": "lowercase_entities", "query_a": "aws ec2 pricing", "query_b": "gcp compute pricing", "expected_hit": false}
+{"id": "messy-046", "category": "lowercase_entities", "query_a": "iphone 15 review", "query_b": "iphone 16 review", "expected_hit": false}
+{"id": "messy-047", "category": "lowercase_entities", "query_a": "samsung s24 specs", "query_b": "samsung s25 specs", "expected_hit": false}
+{"id": "messy-048", "category": "lowercase_entities", "query_a": "jobs at infosys", "query_b": "jobs at tcs", "expected_hit": false}
+{"id": "messy-049", "category": "lowercase_entities", "query_a": "stock price of tesla", "query_b": "stock price of nvidia", "expected_hit": false}
+{"id": "messy-050", "category": "lowercase_entities", "query_a": "jobs in san francisco", "query_b": "jobs in seattle", "expected_hit": false}
+{"id": "messy-051", "category": "lowercase_entities", "query_a": "jobs in austin", "query_b": "jobs in boston", "expected_hit": false}
+{"id": "messy-052", "category": "lowercase_entities", "query_a": "colleges in pune", "query_b": "colleges in jaipur", "expected_hit": false}
+{"id": "messy-053", "category": "lowercase_entities", "query_a": "startup jobs in bangalore", "query_b": "startup jobs in chennai", "expected_hit": false}
+{"id": "messy-054", "category": "lowercase_entities", "query_a": "jobs in india", "query_b": "jobs in singapore", "expected_hit": false}
+{"id": "messy-055", "category": "contractions_negation", "query_a": "jobs in pune", "query_b": "jobs not in pune", "expected_hit": false}
+{"id": "messy-056", "category": "contractions_negation", "query_a": "jobs in pune", "query_b": "no jobs in pune", "expected_hit": false}
+{"id": "messy-057", "category": "contractions_negation", "query_a": "remote jobs", "query_b": "non-remote jobs", "expected_hit": false}
+{"id": "messy-058", "category": "contractions_negation", "query_a": "remote jobs", "query_b": "not remote jobs", "expected_hit": false}
+{"id": "messy-059", "category": "contractions_negation", "query_a": "can login to portal", "query_b": "can't login to portal", "expected_hit": false}
+{"id": "messy-060", "category": "contractions_negation", "query_a": "cant reset password", "query_b": "can reset password", "expected_hit": false}
+{"id": "messy-061", "category": "contractions_negation", "query_a": "don't include css", "query_b": "include css", "expected_hit": false}
+{"id": "messy-062", "category": "contractions_negation", "query_a": "dont use recursion", "query_b": "use recursion", "expected_hit": false}
+{"id": "messy-063", "category": "contractions_negation", "query_a": "won't compile in linux", "query_b": "will compile in linux", "expected_hit": false}
+{"id": "messy-064", "category": "contractions_negation", "query_a": "isn't working on mac", "query_b": "is working on mac", "expected_hit": false}
+{"id": "messy-065", "category": "contractions_negation", "query_a": "didn't receive otp", "query_b": "did receive otp", "expected_hit": false}
+{"id": "messy-066", "category": "contractions_negation", "query_a": "aren't allowed in exam", "query_b": "are allowed in exam", "expected_hit": false}
+{"id": "messy-067", "category": "contractions_negation", "query_a": "shouldn't use global state", "query_b": "should use global state", "expected_hit": false}
+{"id": "messy-068", "category": "contractions_negation", "query_a": "wouldn't scale well", "query_b": "would scale well", "expected_hit": false}
+{"id": "messy-069", "category": "contractions_negation", "query_a": "haven't received refund", "query_b": "have received refund", "expected_hit": false}
+{"id": "messy-070", "category": "contractions_negation", "query_a": "hasn't been approved", "query_b": "has been approved", "expected_hit": false}
+{"id": "messy-071", "category": "contractions_negation", "query_a": "doesn't support dark mode", "query_b": "supports dark mode", "expected_hit": false}
+{"id": "messy-072", "category": "contractions_negation", "query_a": "no experience needed", "query_b": "experience needed", "expected_hit": false}
+{"id": "messy-073", "category": "contractions_negation", "query_a": "without docker setup", "query_b": "with docker setup", "expected_hit": false}
+{"id": "messy-074", "category": "contractions_negation", "query_a": "never use eval", "query_b": "always use eval", "expected_hit": false}
+{"id": "messy-075", "category": "contractions_negation", "query_a": "exclude python jobs", "query_b": "include python jobs", "expected_hit": false}
+{"id": "messy-076", "category": "contractions_negation", "query_a": "except weekends", "query_b": "including weekends", "expected_hit": false}
+{"id": "messy-077", "category": "contractions_negation", "query_a": "jobs outside pune", "query_b": "jobs in pune", "expected_hit": false}
+{"id": "messy-078", "category": "contractions_negation", "query_a": "non technical roles", "query_b": "technical roles", "expected_hit": false}
+{"id": "messy-079", "category": "contractions_negation", "query_a": "unpaid intern role", "query_b": "paid intern role", "expected_hit": false}
+{"id": "messy-080", "category": "contractions_negation", "query_a": "inactive account recovery", "query_b": "active account recovery", "expected_hit": false}
+{"id": "messy-081", "category": "contractions_negation", "query_a": "incomplete payment fix", "query_b": "complete payment fix", "expected_hit": false}
+{"id": "messy-082", "category": "contractions_negation", "query_a": "incorrect otp error", "query_b": "correct otp error", "expected_hit": false}
+{"id": "messy-083", "category": "contractions_negation", "query_a": "unsafe thread access", "query_b": "safe thread access", "expected_hit": false}
+{"id": "messy-084", "category": "contractions_negation", "query_a": "unable to deploy", "query_b": "able to deploy", "expected_hit": false}
+{"id": "messy-085", "category": "contractions_negation", "query_a": "disable notifications", "query_b": "enable notifications", "expected_hit": false}
+{"id": "messy-086", "category": "contractions_negation", "query_a": "hide sidebar menu", "query_b": "show sidebar menu", "expected_hit": false}
+{"id": "messy-087", "category": "contractions_negation", "query_a": "block user account", "query_b": "unblock user account", "expected_hit": false}
+{"id": "messy-088", "category": "contractions_negation", "query_a": "cancel my subscription", "query_b": "renew my subscription", "expected_hit": false}
+{"id": "messy-089", "category": "contractions_negation", "query_a": "delete branch safely", "query_b": "create branch safely", "expected_hit": false}
+{"id": "messy-090", "category": "contractions_negation", "query_a": "stop background worker", "query_b": "start background worker", "expected_hit": false}
+{"id": "messy-091", "category": "contractions_negation", "query_a": "reject pull request", "query_b": "approve pull request", "expected_hit": false}
+{"id": "messy-092", "category": "contractions_negation", "query_a": "fail fast strategy", "query_b": "retry fast strategy", "expected_hit": false}
+{"id": "messy-093", "category": "contractions_negation", "query_a": "before deadline submission", "query_b": "after deadline submission", "expected_hit": false}
+{"id": "messy-094", "category": "contractions_negation", "query_a": "above average salary", "query_b": "below average salary", "expected_hit": false}
+{"id": "messy-095", "category": "contractions_negation", "query_a": "less than 5 years experience", "query_b": "more than 5 years experience", "expected_hit": false}
+{"id": "messy-096", "category": "contractions_negation", "query_a": "minimum salary in pune", "query_b": "maximum salary in pune", "expected_hit": false}
+{"id": "messy-097", "category": "contractions_negation", "query_a": "don't sort descending", "query_b": "sort descending", "expected_hit": false}
+{"id": "messy-098", "category": "contractions_negation", "query_a": "not hiring freshers", "query_b": "hiring freshers", "expected_hit": false}
+{"id": "messy-099", "category": "hinglish_mixed", "query_a": "pune me jobs", "query_b": "mumbai me jobs", "expected_hit": false}
+{"id": "messy-100", "category": "hinglish_mixed", "query_a": "delhi me pg rent", "query_b": "noida me pg rent", "expected_hit": false}
+{"id": "messy-101", "category": "hinglish_mixed", "query_a": "bangalore me intern", "query_b": "hyderabad me intern", "expected_hit": false}
+{"id": "messy-102", "category": "hinglish_mixed", "query_a": "pune ke alawa jobs", "query_b": "pune me jobs", "expected_hit": false}
+{"id": "messy-103", "category": "hinglish_mixed", "query_a": "pune ke bina remote jobs", "query_b": "pune ke saath remote jobs", "expected_hit": false}
+{"id": "messy-104", "category": "hinglish_mixed", "query_a": "kal ka weather delhi", "query_b": "aaj ka weather delhi", "expected_hit": false}
+{"id": "messy-105", "category": "hinglish_mixed", "query_a": "kal ka match score", "query_b": "aaj ka match score", "expected_hit": false}
+{"id": "messy-106", "category": "hinglish_mixed", "query_a": "pichle saal placement", "query_b": "is saal placement", "expected_hit": false}
+{"id": "messy-107", "category": "hinglish_mixed", "query_a": "bina experience ke jobs", "query_b": "experience ke saath jobs", "expected_hit": false}
+{"id": "messy-108", "category": "hinglish_mixed", "query_a": "python me list reverse", "query_b": "java me list reverse", "expected_hit": false}
+{"id": "messy-109", "category": "hinglish_mixed", "query_a": "c++ me sorting kaise kare", "query_b": "python me sorting kaise kare", "expected_hit": false}
+{"id": "messy-110", "category": "hinglish_mixed", "query_a": "login nahi ho raha", "query_b": "login ho raha", "expected_hit": false}
+{"id": "messy-111", "category": "hinglish_mixed", "query_a": "otp nahi aaya", "query_b": "otp aa gaya", "expected_hit": false}
+{"id": "messy-112", "category": "hinglish_mixed", "query_a": "payment fail ho gaya", "query_b": "payment success ho gaya", "expected_hit": false}
+{"id": "messy-113", "category": "hinglish_mixed", "query_a": "password reset mat karo", "query_b": "password reset karo", "expected_hit": false}
+{"id": "messy-114", "category": "hinglish_mixed", "query_a": "css add mat karna", "query_b": "css add karna", "expected_hit": false}
+{"id": "messy-115", "category": "hinglish_mixed", "query_a": "docker band karo", "query_b": "docker chalu karo", "expected_hit": false}
+{"id": "messy-116", "category": "hinglish_mixed", "query_a": "server down hai", "query_b": "server up hai", "expected_hit": false}
+{"id": "messy-117", "category": "hinglish_mixed", "query_a": "form open hai kya", "query_b": "form close hai kya", "expected_hit": false}
+{"id": "messy-118", "category": "hinglish_mixed", "query_a": "internship paid hai", "query_b": "internship unpaid hai", "expected_hit": false}
+{"id": "messy-119", "category": "hinglish_mixed", "query_a": "ye code sahi hai", "query_b": "ye code galat hai", "expected_hit": false}
+{"id": "messy-120", "category": "hinglish_mixed", "query_a": "attendance zaroori hai", "query_b": "attendance zaroori nahi hai", "expected_hit": false}
+{"id": "messy-121", "category": "hinglish_mixed", "query_a": "hostel me wifi chalta hai", "query_b": "hostel me wifi nahi chalta", "expected_hit": false}
+{"id": "messy-122", "category": "hinglish_mixed", "query_a": "result aa gaya", "query_b": "result nahi aaya", "expected_hit": false}
+{"id": "messy-123", "category": "hinglish_mixed", "query_a": "refund mil jayega", "query_b": "refund nahi milega", "expected_hit": false}
+{"id": "messy-124", "category": "hinglish_mixed", "query_a": "resume me photo lagani hai", "query_b": "resume me photo nahi lagani", "expected_hit": false}
+{"id": "messy-125", "category": "hinglish_mixed", "query_a": "10 baje meeting", "query_b": "11 baje meeting", "expected_hit": false}
+{"id": "messy-126", "category": "hinglish_mixed", "query_a": "2 din ki chutti", "query_b": "5 din ki chutti", "expected_hit": false}
+{"id": "messy-127", "category": "hinglish_mixed", "query_a": "500 ka recharge", "query_b": "1000 ka recharge", "expected_hit": false}
+{"id": "messy-128", "category": "hinglish_mixed", "query_a": "3rd year internship", "query_b": "4th year internship", "expected_hit": false}
+{"id": "messy-129", "category": "hinglish_mixed", "query_a": "google ka interview", "query_b": "amazon ka interview", "expected_hit": false}
+{"id": "messy-130", "category": "hinglish_mixed", "query_a": "iiit allahabad cutoff", "query_b": "iiit hyderabad cutoff", "expected_hit": false}
+{"id": "messy-131", "category": "hinglish_mixed", "query_a": "nit trichy placement", "query_b": "nit surathkal placement", "expected_hit": false}
+{"id": "messy-132", "category": "hinglish_mixed", "query_a": "mumbai se pune train", "query_b": "pune se mumbai train", "expected_hit": false}
+{"id": "messy-133", "category": "hinglish_mixed", "query_a": "delhi se goa flight", "query_b": "goa se delhi flight", "expected_hit": false}
+{"id": "messy-134", "category": "hinglish_mixed", "query_a": "remote job chahiye", "query_b": "onsite job chahiye", "expected_hit": false}
+{"id": "messy-135", "category": "hinglish_mixed", "query_a": "part time intern", "query_b": "full time intern", "expected_hit": false}
+{"id": "messy-136", "category": "hinglish_mixed", "query_a": "frontend job pune", "query_b": "backend job pune", "expected_hit": false}
+{"id": "messy-137", "category": "hinglish_mixed", "query_a": "data science course", "query_b": "web dev course", "expected_hit": false}
+{"id": "messy-138", "category": "hinglish_mixed", "query_a": "kal subah class hai", "query_b": "aaj shaam class hai", "expected_hit": false}
+{"id": "messy-139", "category": "hinglish_mixed", "query_a": "hindi me explain karo", "query_b": "english me explain karo", "expected_hit": false}
+{"id": "messy-140", "category": "hinglish_mixed", "query_a": "short me batao", "query_b": "detail me batao", "expected_hit": false}
+{"id": "messy-141", "category": "substring_and_paraphrase", "query_a": "i know python basics", "query_b": "i know python fundamentals", "expected_hit": true}
+{"id": "messy-142", "category": "substring_and_paraphrase", "query_a": "explain copy paste shortcut", "query_b": "how to copy paste quickly", "expected_hit": true}
+{"id": "messy-143", "category": "substring_and_paraphrase", "query_a": "open new window in chrome", "query_b": "open a window in chrome", "expected_hit": true}
+{"id": "messy-144", "category": "substring_and_paraphrase", "query_a": "snow forecast in shimla", "query_b": "snow update in shimla", "expected_hit": true}
+{"id": "messy-145", "category": "substring_and_paraphrase", "query_a": "unknown error in api", "query_b": "unknown api error fix", "expected_hit": true}
+{"id": "messy-146", "category": "substring_and_paraphrase", "query_a": "paste json into editor", "query_b": "paste json in editor", "expected_hit": true}
+{"id": "messy-147", "category": "substring_and_paraphrase", "query_a": "browser window resize event", "query_b": "window resize event in browser", "expected_hit": true}
+{"id": "messy-148", "category": "substring_and_paraphrase", "query_a": "know your customer process", "query_b": "what is know your customer", "expected_hit": true}
+{"id": "messy-149", "category": "substring_and_paraphrase", "query_a": "pastries near me", "query_b": "good pastries near me", "expected_hit": true}
+{"id": "messy-150", "category": "substring_and_paraphrase", "query_a": "latest node version info", "query_b": "latest node version details", "expected_hit": true}
+{"id": "messy-151", "category": "substring_and_paraphrase", "query_a": "current status of build", "query_b": "current build status", "expected_hit": true}
+{"id": "messy-152", "category": "substring_and_paraphrase", "query_a": "tomorrow exam tips", "query_b": "exam tips for tomorrow", "expected_hit": true}
+{"id": "messy-153", "category": "substring_and_paraphrase", "query_a": "yesterday meeting notes", "query_b": "meeting notes from yesterday", "expected_hit": true}
+{"id": "messy-154", "category": "substring_and_paraphrase", "query_a": "how to install docker on mac", "query_b": "install docker on mac guide", "expected_hit": true}
+{"id": "messy-155", "category": "substring_and_paraphrase", "query_a": "why use redis for caching", "query_b": "why use redis as cache", "expected_hit": true}
+{"id": "messy-156", "category": "substring_and_paraphrase", "query_a": "difference between tcp and udp", "query_b": "tcp vs udp difference", "expected_hit": true}
+{"id": "messy-157", "category": "substring_and_paraphrase", "query_a": "explain acid properties in dbms", "query_b": "acid properties in dbms explained", "expected_hit": true}
+{"id": "messy-158", "category": "substring_and_paraphrase", "query_a": "what is a deadlock in os", "query_b": "deadlock in operating system", "expected_hit": true}
+{"id": "messy-159", "category": "substring_and_paraphrase", "query_a": "how does garbage collection work", "query_b": "explain how garbage collection works", "expected_hit": true}
+{"id": "messy-160", "category": "substring_and_paraphrase", "query_a": "how to reverse a linked list", "query_b": "reverse a linked list approach", "expected_hit": true}
+{"id": "messy-161", "category": "substring_and_paraphrase", "query_a": "binary search time complexity", "query_b": "time complexity of binary search", "expected_hit": true}
+{"id": "messy-162", "category": "substring_and_paraphrase", "query_a": "how to fix cors error", "query_b": "fix cors error in express", "expected_hit": true}
+{"id": "messy-163", "category": "substring_and_paraphrase", "query_a": "what is rate limiting", "query_b": "explain rate limiting", "expected_hit": true}
+{"id": "messy-164", "category": "substring_and_paraphrase", "query_a": "what is a webhook", "query_b": "explain what a webhook is", "expected_hit": true}
+{"id": "messy-165", "category": "messy_paraphrase_hit", "query_a": "jobs in pune", "query_b": "job openings in pune", "expected_hit": true}
+{"id": "messy-166", "category": "messy_paraphrase_hit", "query_a": "sde intern in bangalore", "query_b": "sde internship in bangalore", "expected_hit": true}
+{"id": "messy-167", "category": "messy_paraphrase_hit", "query_a": "how to renew library book", "query_b": "renew library book steps", "expected_hit": true}
+{"id": "messy-168", "category": "messy_paraphrase_hit", "query_a": "can't login to portal", "query_b": "cannot login to portal", "expected_hit": true}
+{"id": "messy-169", "category": "messy_paraphrase_hit", "query_a": "don't use global variables", "query_b": "do not use global variables", "expected_hit": true}
+{"id": "messy-170", "category": "messy_paraphrase_hit", "query_a": "python list reverse example", "query_b": "reverse a list in python", "expected_hit": true}
+{"id": "messy-171", "category": "messy_paraphrase_hit", "query_a": "reset password steps", "query_b": "how to reset password", "expected_hit": true}
+{"id": "messy-172", "category": "messy_paraphrase_hit", "query_a": "best laptops under 60000", "query_b": "top laptops under 60000", "expected_hit": true}
+{"id": "messy-173", "category": "messy_paraphrase_hit", "query_a": "weather in pune today", "query_b": "today weather in pune", "expected_hit": true}
+{"id": "messy-174", "category": "messy_paraphrase_hit", "query_a": "flights from delhi to mumbai", "query_b": "delhi to mumbai flights", "expected_hit": true}
+{"id": "messy-175", "category": "messy_paraphrase_hit", "query_a": "postgres vs mysql", "query_b": "mysql vs postgres", "expected_hit": true}
+{"id": "messy-176", "category": "messy_paraphrase_hit", "query_a": "what is docker compose", "query_b": "explain docker compose", "expected_hit": true}
+{"id": "messy-177", "category": "messy_paraphrase_hit", "query_a": "git rebase vs merge", "query_b": "merge vs rebase in git", "expected_hit": true}
+{"id": "messy-178", "category": "messy_paraphrase_hit", "query_a": "http vs https", "query_b": "difference between http and https", "expected_hit": true}
+{"id": "messy-179", "category": "messy_paraphrase_hit", "query_a": "rest api status codes", "query_b": "http status codes for rest api", "expected_hit": true}
+{"id": "messy-180", "category": "messy_paraphrase_hit", "query_a": "what is indexing in sql", "query_b": "sql indexing explained", "expected_hit": true}
+{"id": "messy-181", "category": "messy_paraphrase_hit", "query_a": "explain b tree index", "query_b": "how b tree index works", "expected_hit": true}
+{"id": "messy-182", "category": "messy_paraphrase_hit", "query_a": "process vs thread", "query_b": "difference between process and thread", "expected_hit": true}
+{"id": "messy-183", "category": "messy_paraphrase_hit", "query_a": "mutex vs semaphore", "query_b": "difference between mutex and semaphore", "expected_hit": true}
+{"id": "messy-184", "category": "messy_paraphrase_hit", "query_a": "dfs vs bfs", "query_b": "difference between bfs and dfs", "expected_hit": true}
+{"id": "messy-185", "category": "messy_paraphrase_hit", "query_a": "dynamic programming memoization", "query_b": "memoization in dynamic programming", "expected_hit": true}
+{"id": "messy-186", "category": "messy_paraphrase_hit", "query_a": "what is consistent hashing", "query_b": "explain consistent hashing", "expected_hit": true}
+{"id": "messy-187", "category": "messy_paraphrase_hit", "query_a": "how does tls handshake work", "query_b": "tls handshake steps", "expected_hit": true}
+{"id": "messy-188", "category": "messy_paraphrase_hit", "query_a": "what is jwt token", "query_b": "explain jwt token", "expected_hit": true}
+{"id": "messy-189", "category": "messy_paraphrase_hit", "query_a": "oauth vs jwt", "query_b": "jwt vs oauth difference", "expected_hit": true}
+{"id": "messy-190", "category": "messy_paraphrase_hit", "query_a": "what is crdt", "query_b": "explain crdt", "expected_hit": true}
+{"id": "messy-191", "category": "messy_paraphrase_hit", "query_a": "ot vs crdt", "query_b": "crdt vs ot comparison", "expected_hit": true}
+{"id": "messy-192", "category": "messy_paraphrase_hit", "query_a": "cap theorem explained", "query_b": "what is cap theorem", "expected_hit": true}
+{"id": "messy-193", "category": "messy_paraphrase_hit", "query_a": "redis pub sub vs streams", "query_b": "redis streams vs pub sub", "expected_hit": true}
+{"id": "messy-194", "category": "messy_paraphrase_hit", "query_a": "what is message queue", "query_b": "explain message queue", "expected_hit": true}
+{"id": "messy-195", "category": "messy_paraphrase_hit", "query_a": "how does nginx reverse proxy work", "query_b": "nginx reverse proxy explained", "expected_hit": true}
+{"id": "messy-196", "category": "messy_paraphrase_hit", "query_a": "what is load balancing", "query_b": "explain load balancing", "expected_hit": true}
+{"id": "messy-197", "category": "messy_paraphrase_hit", "query_a": "kahn algorithm topological sort", "query_b": "topological sort using kahn algorithm", "expected_hit": true}
+{"id": "messy-198", "category": "messy_paraphrase_hit", "query_a": "how to detect cycle in graph", "query_b": "cycle detection in directed graph", "expected_hit": true}
+{"id": "messy-199", "category": "messy_paraphrase_hit", "query_a": "what is idempotency in api", "query_b": "api idempotency explained", "expected_hit": true}
+{"id": "messy-200", "category": "messy_paraphrase_hit", "query_a": "how to prevent sql injection", "query_b": "preventing sql injection guide", "expected_hit": true}
